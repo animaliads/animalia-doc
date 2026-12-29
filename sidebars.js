@@ -38,11 +38,8 @@ module.exports = {
       items: ['about/getting-started-design'],
     },
     'about/team',
-    {
-      type: 'category',
-      label: 'Changelog',
-      items: ['about/changelog', 'about/changelog-portal'],
-    },
+    'about/changelog',
+    
   ],
   designtokens: [
     'designtokens/designtokens',
