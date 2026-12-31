@@ -1,0 +1,90 @@
+---
+id: page-header
+title: Cabeçalho de página
+sidebar_label: Cabeçalho de página
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "../components/helpers/components/best-practices.tsx";
+import phAnatomy from './img/page-header/page-header-anatomy.png';
+import phDo1 from './img/page-header/page-header-do-1.png';
+import phDont1 from './img/page-header/page-header-dont-1.png';
+
+# <h1 style={{ fontSize: "3rem" }}>Cabeçalho de página</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O cabeçalho de página (`Page Default / Header` no Figma) abre o conteúdo de cada tela. Ele mostra onde a pessoa está, o título da página e as ações principais. É um padrão porque combina [Breadcrumb](/docs/components/breadcrumb), [Label](/docs/components/label), [Button](/docs/components/button) e [Dropdown](/docs/components/dropdown).
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Composição', value: 'composition'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- No topo de todas as páginas de conteúdo, logo abaixo da [Toolbar](/docs/components/toolbar).
+- Quando a página tem ações que valem para todo o conteúdo, como "Novo pedido" ou "Exportar".
+
+### Quando não usar
+
+- Dentro de modais e de painéis laterais; eles têm cabeçalho próprio.
+- Para ações de um item específico; elas ficam junto do item.
+
+## Boas práticas
+
+<BestPracticesComponent
+  doImg={phDo1}
+  doAlt="Cabeçalho com Mais ações (dropdown), Exportar (secundário) e Novo pedido (primário)."
+  doDescription="Use um único botão primário para a ação principal. Ações de apoio ficam em botões secundários ou no menu Mais ações."
+  dontImg={phDont1}
+  dontAlt="Cabeçalho com três botões primários lado a lado."
+  dontDescription="Não use vários botões primários. Sem hierarquia, a pessoa não sabe qual é a ação principal."
+/>
+
+- Escreva títulos curtos, que nomeiem a página e não a ação.
+- Use o subtítulo para contexto que ajude a decidir, como o período ou o filtro aplicado.
+- Limite as ações visíveis a três; as demais vão para **Mais ações**.
+
+</TabItem>
+
+<TabItem value="composition">
+
+## Anatomia
+
+<img src={phAnatomy} alt="Anatomia do cabeçalho de página com seis marcadores: breadcrumb, título, subtítulo, ajuda, ações e área de conteúdo." style={{ maxWidth: '100%' }} />
+
+1. **[Breadcrumb](/docs/components/breadcrumb):** caminho até a página atual.
+2. **Título:** nome da página.
+3. **Subtítulo (opcional):** contexto curto.
+4. **Ajuda (opcional):** ícone de ajuda do [Label](/docs/components/label), que abre uma explicação.
+5. **Ações:** [Dropdown](/docs/components/dropdown) "Mais ações", [Button](/docs/components/button) secundário e Button primário, nessa ordem, da esquerda para a direita.
+6. **Área de conteúdo:** slot abaixo do cabeçalho, para filtros, abas ou o conteúdo da página.
+
+### Comportamento e responsividade
+
+- As ações ficam alinhadas à direita, na mesma linha do título.
+- Em telas estreitas, as ações descem para baixo do título, e as secundárias entram em **Mais ações**.
+- Títulos longos quebram linha; não corte o título.
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- O título da página deve ser o `h1` e o único da página.
+- O breadcrumb usa `nav` com `aria-label="Breadcrumb"`, e o item atual recebe `aria-current="page"`.
+- A ordem de foco segue a ordem visual: breadcrumb, título e ajuda, ações.
+- O ícone de ajuda precisa de nome acessível ("Ajuda sobre Painel de vendas").
+
+</TabItem>
+
+</Tabs>

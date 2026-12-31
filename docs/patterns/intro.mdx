@@ -1,26 +1,41 @@
 ---
 id: intro
+title: Padrões
+sidebar_label: Visão geral
 sidebar_position: 1
 ---
 
-# Comportamentos
+# Padrões
 
 ## Visão geral
 
-Os comportamentos são padrões de práticas recomendadas sobre como uma pessoa usuária atinge um objetivo, mostrando combinações 
-reutilizáveis de componentes e modelos mentais que atendam aos seus objetivos comuns com sequências e fluxos cujo o intuito 
-seja alcançar uma boa usabilidade.
+Padrões são práticas recomendadas para que uma pessoa atinja um objetivo. Eles mostram combinações reutilizáveis de componentes, e as sequências e fluxos que levam a uma boa usabilidade.
 
-Esses padrões de comportamentos dos componentes estão alinhados com os [Princípios do **Animalia DS**](../about/principles.md),
-fornecendo uma linguagem unificada e aparência consistente ao projetar soluções dentro deste ecossistema.
+Os padrões estão alinhados com os [Princípios do **Animalia DS**](../about/principles.md) e garantem uma linguagem e uma aparência consistentes nas soluções deste ecossistema.
 
-### Lista de padrões
+### Componente ou padrão?
 
-| Padrão                           | Objetivo                                                                                              |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| [`input`](input)                 | Inclusão de informações durante a utilização da solução.                                              |
-| [`notification`](notification)   | Disponibilização de alertas ou aviso durante o fluxo de uma tarefa.                                   |
+- **Componente:** um elemento com função própria, mesmo que reutilize outros por dentro, como o Number, que usa o Label, ou o Photo, que usa o Avatar.
+- **Padrão:** uma composição de vários componentes para resolver uma tarefa ou montar uma área da tela, como o cabeçalho de página ou o dashboard.
 
-:::note Em construção 
-O conteúdo desta página se encontra em aprimoramento.
-:::
+## Padrões de comportamento
+
+Descrevem como a pessoa interage com a solução, seja qual for o componente.
+
+| Padrão | Objetivo |
+| --- | --- |
+| [Input](input) | Incluir informações durante o uso da solução. |
+| [Notificação](notification) | Exibir alertas e avisos durante uma tarefa. |
+
+## Padrões de composição
+
+Descrevem como os componentes se combinam para formar áreas e telas.
+
+| Padrão | Objetivo |
+| --- | --- |
+| [Estrutura da aplicação](app-shell) | Combinar Menu, Toolbar, Navbar e cabeçalho em volta do conteúdo. |
+| [Cabeçalho de página](page-header) | Abrir cada tela com localização, título e ações principais. |
+| [Listagem e coleções](collections) | Apresentar registros em lista, Kanban ou tabela, com busca, filtros e paginação. |
+| [Dashboard](dashboard) | Reunir indicadores e Widgets em uma grade. |
+| [Estados de carregamento](loading-states) | Escolher o indicador certo enquanto algo carrega. |
+| [Gestão de arquivos](file-management) | Enviar, baixar e editar arquivos e a foto de perfil. |

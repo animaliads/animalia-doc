@@ -1,0 +1,132 @@
+---
+title: Button Group
+sidebar_label: Button Group
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "./helpers/components/best-practices.tsx";
+import bgAnatomy from "./img/button-group/button-group-anatomy.png";
+import bgTypes from "./img/button-group/button-group-types.png";
+import bgStates from "./img/button-group/button-group-states.png";
+import bgDo1 from "./img/button-group/button-group-do-1.png";
+import bgDont1 from "./img/button-group/button-group-dont-1.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Button Group</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Button Group`, também chamado de controle segmentado, reúne opções relacionadas em um único bloco. A pessoa escolhe uma opção e vê o resultado na mesma tela, como trocar a visualização de um calendário entre dia, semana e mês.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para alternar entre duas a cinco visualizações ou filtros do mesmo conteúdo.
+- Quando as opções são mutuamente exclusivas e o efeito é imediato.
+- Quando todas as opções precisam ficar visíveis ao mesmo tempo.
+
+### Quando não usar
+
+- Para ações diferentes entre si (salvar, excluir, exportar); use [Buttons](/docs/components/button) separados.
+- Para navegar entre seções de conteúdo; use [Tabs](/docs/components/tabs).
+- Quando houver muitas opções; use um [Select](/docs/components/select) ou [Dropdown](/docs/components/dropdown).
+
+### Anatomia
+
+<img src={bgAnatomy} alt="Anatomia do Button Group com quatro marcadores: container, ícone, rótulo e item." style={{ maxWidth: '100%' }} />
+
+1. **Container:** agrupa os itens e define a borda externa e o raio.
+2. **Ícone opcional:** reforça o significado do rótulo.
+3. **Rótulo:** texto curto que nomeia a opção.
+4. **Item:** cada botão do grupo. A posição (**First**, **Middle**, **Last**) define os cantos arredondados.
+
+### Tipos e tamanhos
+
+O grupo pode ser **Horizontal** ou **Vertical**, nos tamanhos **Medium** e **Small**. Os itens ficam em um slot, então a quantidade pode variar.
+
+<img src={bgTypes} alt="Button Group horizontal com Dia, Semana, Mês e Ano ao lado do mesmo grupo na vertical." style={{ maxWidth: '680px' }} />
+
+### Estados
+
+Cada item tem os estados **Default**, **Hover**, **Selected**, **Focus** e **Disabled**.
+
+<img src={bgStates} alt="Cinco grupos Dia, Semana, Mês lado a lado, com o item Semana nos estados Default, Hover, Selected, Focus e Disabled." style={{ maxWidth: '100%' }} />
+
+### Comportamento e responsividade
+
+- Apenas um item fica selecionado por vez.
+- A seleção acontece no clique, sem botão de confirmação.
+- Em telas estreitas, prefira a orientação vertical ou um Select em vez de cortar rótulos.
+
+## Boas práticas
+
+<BestPracticesComponent
+  doImg={bgDo1}
+  doAlt="Button Group com as opções Dia, Semana, Mês e Ano."
+  doDescription="Agrupe opções do mesmo tipo, com rótulos curtos e paralelos."
+  dontImg={bgDont1}
+  dontAlt="Button Group misturando as ações Ver por dia, Exportar PDF, Excluir e Configurações."
+  dontDescription="Não misture ações diferentes no mesmo grupo. Ações independentes devem ser botões separados."
+/>
+
+- Mantenha sempre um item selecionado quando o grupo controla uma visualização.
+- Use ícones em todos os itens ou em nenhum.
+- Não use mais de cinco itens.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Button Group/--border-radius` | Raio do container e dos itens das pontas |
+| `Ani Button Group/Default/--border-color` | Borda do grupo e divisórias |
+| `Ani Button Group/Default/--text-color` | Cor do rótulo |
+| `Ani Button Group/Default/--icon-color` | Cor do ícone |
+| `Ani Typography/Family/--ui` | Família tipográfica do rótulo |
+
+Os estados Hover, Selected, Focus e Disabled também possuem variáveis próprias.
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, itens, orientação, tamanho, evento de seleção e Live Demo do Button Group.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Exponha o grupo com `role="radiogroup"` (ou `role="group"` com botões `aria-pressed`) e um nome acessível que descreva o que está sendo escolhido.
+- A seleção deve ser comunicada por `aria-checked` ou `aria-pressed`, não só pela cor.
+- As setas do teclado movem a seleção entre os itens; `Tab` entra e sai do grupo.
+- Itens apenas com ícone precisam de `aria-label`.
+
+</TabItem>
+
+</Tabs>

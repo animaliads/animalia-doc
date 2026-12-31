@@ -1,0 +1,115 @@
+---
+id: dashboard
+title: Dashboard
+sidebar_label: Dashboard
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "../components/helpers/components/best-practices.tsx";
+import dashboardExample from './img/dashboard/dashboard-example.png';
+import widgetAnatomy from './img/dashboard/widget-anatomy.png';
+import dashDo1 from './img/dashboard/dashboard-do-1.png';
+import dashDont1 from './img/dashboard/dashboard-dont-1.png';
+
+# <h1 style={{ fontSize: "3rem" }}>Dashboard</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O dashboard reúne indicadores e resumos em uma grade de cards, para que a pessoa entenda a situação de um contexto de relance. Ele combina o **Widget** (`Ani Widget`), card de conteúdo com título, Tag e ação, com o [Chart](/docs/components/chart) no formato de indicador (datapoint).
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Composição', value: 'composition'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para acompanhar indicadores e resumos de um contexto, como vendas do mês ou pendências da equipe.
+- Quando cada unidade de informação é independente, mas faz parte de um mesmo assunto.
+
+### Quando não usar
+
+- Para conteúdo editorial longo ou tarefas completas.
+- Para listas de registros; use o padrão [Listagem e coleções](/docs/patterns/collections).
+- Como substituto genérico de qualquer [Card](/docs/components/card).
+
+<img src={dashboardExample} alt="Exemplo de dashboard: cabeçalho Painel de vendas, três indicadores (R$ 1,2 mi, 3.482 pedidos e 96% de entregas no prazo) e três Widgets com Tag e ação Ver detalhes." style={{ maxWidth: '100%' }} />
+
+## Boas práticas
+
+<BestPracticesComponent
+  doImg={dashDo1}
+  doAlt="Indicador 96% com a descrição Entregas no prazo."
+  doDescription="Mostre o número arredondado e uma descrição curta. O indicador deve ser lido em segundos."
+  dontImg={dashDont1}
+  dontAlt="Indicador 96,3742% (meta: 95%) com uma descrição longa."
+  dontDescription="Não use casas decimais desnecessárias nem textos longos. Detalhes ficam na tela de detalhe."
+/>
+
+- Mantenha uma única finalidade por Widget.
+- Use títulos curtos e comparáveis entre os Widgets da mesma grade.
+- Escolha conteúdos com densidade parecida, para preservar a leitura.
+- Não dependa só da posição do Widget para explicar o que ele significa.
+- Não misture Tag e ação quando isso criar competição visual.
+
+</TabItem>
+
+<TabItem value="composition">
+
+## Estrutura
+
+1. **[Cabeçalho de página](/docs/patterns/page-header)**, com título, contexto e ações gerais.
+2. **Linha de indicadores:** [Charts](/docs/components/chart) datapoint, com valor e descrição.
+3. **Grade de Widgets**, com resumos, listas curtas ou gráficos.
+
+## Anatomia do Widget
+
+<img src={widgetAnatomy} alt="Anatomia do Widget com cinco marcadores: container, título, Tag de status, texto de apoio e ação no rodapé." style={{ maxWidth: '560px' }} />
+
+1. **Container:** delimita o Widget na grade.
+2. **Título:** identifica o assunto.
+3. **Status ([Tag](/docs/components/tag), opcional):** comunica categoria ou estado.
+4. **Texto de apoio (opcional):** contexto sem competir com o título.
+5. **Rodapé com ação (opcional):** comando relacionado ao conteúdo, como "Ver detalhes".
+
+O conteúdo principal do Widget é um slot, que recebe gráfico, indicador, lista ou outro conteúdo. As variações de cabeçalho disponíveis no Figma são **Title with action**, **Title with tag** e **Tag + Title**.
+
+### Comportamento e responsividade
+
+- Os Widgets de uma linha têm a mesma altura, e o conteúdo se alinha ao topo.
+- Título e texto de apoio quebram linha sem sobrepor a ação ou a Tag.
+- Em telas pequenas, a grade vira uma coluna.
+- Se o conteúdo atualizar sozinho, preveja os estados carregando, vazio e erro (veja [Estados de carregamento](/docs/patterns/loading-states)).
+- Apenas a ação recebe foco; o container não deve parecer clicável quando não for interativo.
+
+### Variáveis do Figma
+
+Ainda não há variáveis exclusivas do `Ani Widget`. Fundo, borda, raio, espaçamentos e estados devem receber variáveis oficiais antes de uma API de estilização ser publicada.
+
+{/*
+TODO(dev-docs): documentar pacote, slots, título, Tag, ação, estados de conteúdo e Live Demo do Widget.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Use elementos semânticos coerentes com o conteúdo; não dê papel interativo ao container sem necessidade.
+- Quando o Widget precisar ser navegável como seção, o título deve identificá-lo (`aria-labelledby`).
+- Ações precisam de nomes específicos para o contexto ("Ver detalhes de Pedidos por status").
+- Atualizações automáticas relevantes devem ser anunciadas sem mover o foco.
+- Gráficos e indicadores mantêm seus próprios requisitos de acessibilidade, como texto alternativo com os valores.
+- Preserve a ordem de leitura quando a grade se reorganizar.
+
+</TabItem>
+
+</Tabs>

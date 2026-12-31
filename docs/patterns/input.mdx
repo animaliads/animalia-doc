@@ -1,81 +1,120 @@
 ---
 id: input
-sidebar_position: 2
+title: Input
+sidebar_label: Input
+wrapperClassName: doc-page-left
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import textFieldAnatomy from './img/input/textfield-anatomy.png';
 import textAreatype from './img/input/textarea-type.png';
 
-# Input
+# <h1 style={{ fontSize: "3rem" }}>Input</h1>
 
-## Visão geral
+<div style={{ maxWidth: '60%' }}>
 
-`Input` é o comportamento de incluir, ou de uma forma mais geral, interagir com informações durante a utilização da solução. 
-A inclusão de informações podem ser feitas de forma livre e variada, com textos curtos ou longos, de forma alfabética ou numeral, 
-dependendo do contexto e da necessidade da tarefa.
+`Input` é o comportamento de incluir informações durante o uso da solução, ou, de forma mais ampla, de interagir com elas. A informação pode ser livre (textos curtos ou longos, letras ou números) ou escolhida entre opções predefinidas, conforme o contexto da tarefa.
 
-### Quando utilizar
+</div>
 
-Deve ser utilizada quando for necessário a inclusão de alguma informação em algum momento de jornada dentro da solução. 
-Essa ação pode estar presente em vários componentes distintos, onde o comportamento de inserir informações se faça presente.
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Composição', value: 'composition'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
 
-## Anatomia
+<TabItem value="design">
 
-A estrutura do `input` consiste por: 
-- Título
-- Recipiente
-- Texto de apoio/aviso (opcional).
+### Quando usar
 
-<img
-  src={textFieldAnatomy}
-  alt="Anatomia do componente text field na forma de um retângulo levemente arredondado,
-  tendo um texto acima como rótulo e um abaixo como apoio."
-/>
-
-> Essa anatomia pode variar de acordo com o componente onde esse comportamento está presente.
+Sempre que a pessoa precisar incluir alguma informação na jornada. O comportamento aparece em vários componentes diferentes, e todos seguem a mesma estrutura de campo, descrita na aba **Composição**.
 
 ### Tipos
 
-Podemos destacar dois tipos de `input`, **(1)** sendo o comportamento de incluir informações em um recipiente de forma livre,
-podendo ser de forma alfabética ou numeral, e **(2)** sendo uma subcategoria do `input`, quando a inclusão de informações não é livre,
-e sim com base na seleção de opções preestabelecidas. 
+Há dois tipos de `input`: **(1)** incluir informações livremente em um campo, com letras ou números, e **(2)** escolher entre opções predefinidas.
 
-#### Tipo 1 - Entrada de texto livre: Text area
+#### Tipo 1: entrada de texto livre
 
-Quando falamos de incluir informações de forma livre, temos como exemplo o componente [`text area`](../components/textarea.mdx) que permite esse tipo
-de ação. Esse tipo, permite a inclusão de informações curtas ou longas e aceita de forma alfabética ou numeral, dependendo do contexto da jornada.
-Esse comportamento está presente presente na composição de alguns componentes como por exemplo: tabela, modal, etc.
+A pessoa escreve o que precisar. Os principais componentes são o [Text Field](/docs/components/textfield), para textos curtos, o [Text Area](/docs/components/textarea), para textos longos, o [Number](/docs/components/number), para valores numéricos, e o [Rich Text](/docs/components/rich-text), para textos com formatação.
 
 <img
   src={textAreatype}
-  alt="Anatomia do componente text area na forma de um retângulo levemente arredondado,
-  tendo um texto acima como rótulo e um abaixo como apoio."
+  alt="Text area representado por um retângulo levemente arredondado, com o rótulo acima e o texto de apoio abaixo."
 />
 
-#### Tipo 1.1 - Entrada de texto livre: Hide
+#### Tipo 1.1: entrada oculta
 
-Ao incluir a informação no campo, a mesma aparece codificada. Esse tipo de `input` se enquadra como um comportamento e é encontrado em
-campos de senhas, por exemplo.
+A informação digitada aparece mascarada, como em campos de senha.
 
-#### Tipo 2 - Seleção de opções: Select
+#### Tipo 2: seleção de opções
 
-Como subcategoria para `input` de informações, temos o comportamento de [selecionar](../components/select.mdx), onde a pessoa usuária precisa incluir
-alguma informação de forma limitada, na qual ocorre por meio da seleção de uma opção em uma lista.
-
-Esse comportamento pode ser encontrados em momentos da jornada, onde já existe o conhecimento de informações, como por exemplo:
-selecionar o país de origem, números de parcelas, e etc.
+A pessoa escolhe entre opções conhecidas, como país de origem ou número de parcelas. Os componentes são o [Select](/docs/components/select), o [Combobox](/docs/components/combobox), o [Multiselect](/docs/components/multiselect), o [Lookup](/docs/components/lookup), o [Datepicker](/docs/components/datepicker) e o [Timepicker](/docs/components/timepicker).
 
 ## Boas práticas
 
-Foram estruturados os padrões de usabilidade para auxiliar na utilização do componente e garantir uma boa experiência aos usuários. Por isso,
-é muito importante que ao utilizar este tipo de componente, as pessoas que o projetarem devem levar em consideração os seguintes critérios:
-
 ### Fazer
 
-- Caso necessário, utilize textos de apoio para instruir com o que deve ser preenchido no campo;
-- Utilizar rótulos claros e concisos para que a identificação da finalidade da informação seja de fácil entendimento.
+- Use rótulos claros e curtos, que deixem evidente o que deve ser preenchido.
+- Quando necessário, use o texto de apoio para orientar o preenchimento.
+- Mostre a mensagem de erro no lugar do texto de apoio, explicando como corrigir.
 
-### Não Fazer
+### Não fazer
 
-- Não utilizar a lista para seleção caso exista menos de três opções;
-- Não utilizar o tipo livre caso exista alguma validação de um parâmetro específico na interface; dê preferência à seleção de opções para evitar erros.
+- Não use uma lista de seleção para menos de três opções; prefira [Radio Group](/docs/components/radiogroup).
+- Não use entrada livre quando houver uma validação específica; prefira a seleção de opções para evitar erros.
+- Não use o placeholder no lugar do rótulo.
+
+</TabItem>
+
+<TabItem value="composition">
+
+## Anatomia comum dos campos
+
+Todos os campos do Animalia DS compartilham a mesma estrutura:
+
+<img
+  src={textFieldAnatomy}
+  alt="Anatomia do text field: retângulo levemente arredondado, com o rótulo acima e o texto de apoio abaixo."
+/>
+
+1. **Rótulo** ([Label](/docs/components/label)): nome do campo, com a indicação de obrigatório e o ícone de ajuda opcional.
+2. **Campo:** área de entrada, com placeholder opcional.
+3. **Ação final (opcional):** ícone ou botão à direita, como limpar, abrir calendário ou somar e subtrair.
+4. **Texto de ajuda ou mensagem de erro:** orientação abaixo do campo. Em caso de erro, é substituído pela mensagem de erro.
+
+### Estados comuns
+
+Default, Hover, Focus, Error, Disabled, Read-only e, quando houver carregamento, Loading.
+
+### Componentes que seguem este padrão
+
+| Componente | Tipo de entrada |
+| --- | --- |
+| [Text Field](/docs/components/textfield) | Texto curto livre |
+| [Text Area](/docs/components/textarea) | Texto longo livre |
+| [Number](/docs/components/number) | Valor numérico |
+| [Rich Text](/docs/components/rich-text) | Texto com formatação |
+| [Select](/docs/components/select) | Uma opção de uma lista |
+| [Combobox](/docs/components/combobox) | Uma opção com busca |
+| [Multiselect](/docs/components/multiselect) | Várias opções |
+| [Lookup](/docs/components/lookup) | Busca de registros |
+| [Datepicker](/docs/components/datepicker) | Data |
+| [Timepicker](/docs/components/timepicker) | Horário |
+| [File Uploader](/docs/components/file-uploader) | Arquivos |
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Todo campo precisa de um rótulo associado (`label for` ou `aria-labelledby`).
+- Associe o texto de ajuda e a mensagem de erro ao campo com `aria-describedby`.
+- Marque campos obrigatórios com `aria-required="true"` e campos com erro com `aria-invalid="true"`.
+- Não comunique o erro só pela cor: use ícone e texto.
+- A ordem de foco deve seguir a ordem visual do formulário.
+
+</TabItem>
+
+</Tabs>

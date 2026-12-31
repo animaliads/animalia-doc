@@ -1,0 +1,97 @@
+---
+title: Scroll
+sidebar_label: Scroll
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import scrollAnatomy from "./img/scroll/scroll-anatomy.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Scroll</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Scroll` é a barra de rolagem do Animalia DS. Ela permite navegar por conteúdos maiores que a área visível, na vertical ou na horizontal, e mostra em que ponto do conteúdo a pessoa está.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Em áreas com altura ou largura limitada e conteúdo variável, como listas, menus, tabelas e painéis.
+- Quando a barra padrão do navegador destoa da interface.
+
+### Quando não usar
+
+- Na rolagem principal da página; mantenha a barra nativa do navegador.
+- Para esconder conteúdo importante que deveria estar visível.
+
+### Anatomia
+
+<img src={scrollAnatomy} alt="Anatomia do Scroll com dois marcadores: trilha e indicador." style={{ maxWidth: '200px' }} />
+
+1. **Trilha:** faixa que representa todo o conteúdo.
+2. **Indicador (thumb):** parte que se move. O tamanho é proporcional à área visível.
+
+### Comportamento
+
+- O indicador pode ser arrastado, e clicar na trilha avança a rolagem.
+- A barra aparece apenas quando o conteúdo ultrapassa a área.
+- A rolagem pela roda do mouse, pelo toque e pelo teclado continua funcionando normalmente.
+
+## Boas práticas
+
+- Deixe o conteúdo visivelmente cortado na borda, para indicar que há mais abaixo.
+- Evite uma área de rolagem dentro de outra.
+- Não estreite a barra a ponto de dificultar o arraste.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Scroll/--color-track` | Trilha |
+| `Ani Scroll/--color-thumb` | Indicador |
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar classes utilitárias ou componente, suporte a navegadores e Live Demo do Scroll.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- A área rolável precisa ser alcançável pelo teclado (`tabindex="0"`) quando não tiver elementos focáveis dentro.
+- Dê um nome acessível à região rolável quando ela tiver um propósito próprio.
+- O contraste entre o indicador e a trilha deve ser de pelo menos 3:1.
+- Não troque a rolagem nativa por scripts que quebrem o teclado ou os leitores de tela.
+
+</TabItem>
+
+</Tabs>

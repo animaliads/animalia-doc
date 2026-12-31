@@ -1,0 +1,114 @@
+---
+title: Splitter
+sidebar_label: Splitter
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import splitterAnatomy from "./img/splitter/splitter-anatomy.png";
+import splitterTypes from "./img/splitter/splitter-types.png";
+import splitterStates from "./img/splitter/splitter-states.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Splitter</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Splitter` é um divisor arrastável que permite redimensionar duas áreas vizinhas, como uma lista e o painel de detalhes ao lado dela.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Em telas com dois painéis em que a pessoa precisa de mais espaço ora para um, ora para o outro, como lista e detalhe, código e prévia, ou árvore e conteúdo.
+
+### Quando não usar
+
+- Para separar conteúdos sem redimensionamento; use o [Divider](/docs/components/divider).
+- Em telas pequenas, onde os painéis devem ficar empilhados.
+
+### Anatomia
+
+<img src={splitterAnatomy} alt="Anatomia do Splitter com dois marcadores: trilha e gatilho de redimensionamento." style={{ maxWidth: '360px' }} />
+
+1. **Trilha:** linha que separa as duas áreas.
+2. **Gatilho de redimensionamento:** alça que a pessoa arrasta.
+
+### Tipos
+
+O Splitter tem duas versões de acessibilidade: **AA**, com gatilho compacto, e **AAA**, com área de toque maior.
+
+<img src={splitterTypes} alt="Splitter AA ao lado do Splitter AAA." style={{ maxWidth: '226px' }} />
+
+### Estados
+
+O gatilho tem os estados **Default**, **Hover**, **Pressed** e **Disabled**.
+
+<img src={splitterStates} alt="Gatilho do Splitter lado a lado nos estados Default, Hover, Pressed e Disabled." style={{ maxWidth: '437px' }} />
+
+### Comportamento e responsividade
+
+- Arrastar o gatilho muda a largura (ou altura) das duas áreas ao mesmo tempo.
+- Defina tamanhos mínimos para que nenhuma área desapareça por completo.
+- Lembre o tamanho escolhido pela pessoa entre as visitas, quando fizer sentido.
+- Em telas pequenas, troque o Splitter por painéis empilhados ou por navegação entre telas.
+
+## Boas práticas
+
+- Comece com uma proporção que funcione sem ajuste.
+- Ofereça um jeito de voltar à proporção padrão, como um duplo clique no gatilho.
+- Não use mais de dois Splitters na mesma tela.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Splitter/Track/--background-color` | Trilha |
+| `Ani Splitter/Trigger/--background-default` | Fundo do gatilho |
+| `Ani Splitter/Trigger/--color-icon` | Ícone do gatilho |
+| `Ani Shadow/--color` | Sombra do gatilho |
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, orientação, tamanhos mínimos, persistência, eventos e Live Demo do Splitter.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Use `role="separator"` com `aria-orientation`, `aria-valuenow`, `aria-valuemin` e `aria-valuemax`.
+- O gatilho deve receber foco, e as setas do teclado devem redimensionar as áreas.
+- `Home` e `End` levam o divisor aos limites mínimo e máximo.
+- Dê um nome acessível que diga quais áreas ele separa.
+- Siga o [padrão Window Splitter do WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/).
+
+</TabItem>
+
+</Tabs>
