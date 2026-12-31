@@ -1,0 +1,128 @@
+---
+title: Filter Chip
+sidebar_label: Filter Chip
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "./helpers/components/best-practices.tsx";
+import chipAnatomy from "./img/filter-chip/filter-chip-anatomy.png";
+import chipStates from "./img/filter-chip/filter-chip-states.png";
+import chipDo1 from "./img/filter-chip/filter-chip-do-1.png";
+import chipDont1 from "./img/filter-chip/filter-chip-dont-1.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Filter Chip</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Filter Chip` permite aplicar e remover filtros com um toque. Cada chip é uma opção selecionável, e o resultado aparece na hora no conteúdo filtrado.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para filtrar listas, tabelas e coleções por categorias conhecidas.
+- Quando há poucos filtros frequentes que valem ficar sempre visíveis.
+- Quando a pessoa pode combinar filtros e ver o efeito na hora.
+
+### Quando não usar
+
+- Para mostrar status ou categorias sem interação; use a [Tag](/docs/components/tag).
+- Para muitas opções; use [Multiselect](/docs/components/multiselect) ou um painel de filtros.
+- Para disparar ações; use [Buttons](/docs/components/button).
+
+### Anatomia
+
+<img src={chipAnatomy} alt="Anatomia do Filter Chip com três marcadores: container, ícone de seleção e rótulo." style={{ maxWidth: '480px' }} />
+
+1. **Container:** área clicável com borda arredondada.
+2. **Ícone de seleção:** aparece quando o filtro está aplicado. Também é possível usar um ícone à esquerda.
+3. **Rótulo:** nome do filtro.
+
+### Estados
+
+O Filter Chip tem os estados **Default**, **Hover**, **Focus**, **Selected** e **Disabled**.
+
+<img src={chipStates} alt="Filter Chip Ativos lado a lado nos estados Default, Hover, Focus, Selected e Disabled." style={{ maxWidth: '680px' }} />
+
+### Comportamento e responsividade
+
+- Clicar no chip alterna entre aplicado e não aplicado.
+- Vários chips podem estar selecionados ao mesmo tempo, a menos que o contexto exija escolha única.
+- Em telas estreitas, os chips quebram linha ou rolam na horizontal; não corte o rótulo.
+- Para o uso em listas e tabelas, veja o padrão [Listagem e coleções](/docs/patterns/collections).
+
+## Boas práticas
+
+<BestPracticesComponent
+  doImg={chipDo1}
+  doAlt="Três Filter Chips com os rótulos Todos, Ativos e Inativos."
+  doDescription="Use rótulos de uma ou duas palavras, que descrevam o critério do filtro."
+  dontImg={chipDont1}
+  dontAlt="Filter Chips com frases longas como rótulo."
+  dontDescription="Não escreva frases no rótulo. Chips longos ocupam espaço e dificultam a comparação."
+/>
+
+- Mostre os chips na mesma ordem sempre.
+- Ofereça uma forma de limpar todos os filtros quando houver vários aplicados.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Filter Chip/--border-radius` | Raio do chip |
+| `Ani Filter Chip/Default/--border-color` | Borda padrão |
+| `Ani Filter Chip/Default/--text-color` | Rótulo padrão |
+| `Ani Filter Chip/Hover/--background-hover` | Fundo no hover |
+| `Ani Filter Chip/Focus/--focus-ring-color` | Anel de foco |
+| `Ani Filter Chip/Selected/--background-selected` | Fundo selecionado |
+| `Ani Filter Chip/Selected/--border-color-selected` | Borda selecionada |
+| `Ani Filter Chip/Selected/--icon-color-selected` | Ícone de seleção |
+| `Ani Filter Chip/Selected/--text-color-selected` | Rótulo selecionado |
+| `Ani Filter Chip/Disabled/--background-disabled` | Fundo desabilitado |
+| `Ani Filter Chip/Disabled/--text-color-disabled` | Rótulo desabilitado |
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, estado selecionado, ícone, eventos e Live Demo do Filter Chip.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Cada chip é um botão de alternância: use `aria-pressed="true|false"` ou um checkbox estilizado.
+- Agrupe os chips com `role="group"` e um nome acessível, como "Filtrar por status".
+- Anuncie a mudança no resultado (por exemplo, "12 registros encontrados") com uma região `aria-live`.
+- O estado selecionado não pode depender só da cor; o ícone de check ajuda nisso.
+
+</TabItem>
+
+</Tabs>

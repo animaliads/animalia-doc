@@ -1,0 +1,113 @@
+---
+title: Progress Circular
+sidebar_label: Progress Circular
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import pcAnatomy from "./img/progress-circular/progress-circular-anatomy.png";
+import pcTypes from "./img/progress-circular/progress-circular-types.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Progress Circular</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Progress Circular` mostra o andamento de um carregamento ou processamento em um formato compacto. Ele pode exibir o percentual concluído (determinado) ou apenas indicar que algo está em andamento (indeterminado).
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Em espaços reduzidos, como cards, linhas de lista e itens de upload.
+- Quando o percentual de conclusão é conhecido e vale ser mostrado.
+
+### Quando não usar
+
+- Para processos longos com várias etapas ou descrição; use a [Progress Bar](/docs/components/progress-bar).
+- Para carregamento da página ou de uma área inteira; use o [Loading](/docs/components/loading) ou o Skeleton.
+
+Veja como escolher entre eles no padrão [Estados de carregamento](/docs/patterns/loading-states).
+
+### Anatomia
+
+<img src={pcAnatomy} alt="Anatomia do Progress Circular com dois marcadores: indicador circular e texto de progresso." style={{ maxWidth: '360px' }} />
+
+1. **Indicador:** trilha circular e arco preenchido conforme o progresso.
+2. **Texto de progresso:** percentual concluído, exibido no tipo determinado.
+
+### Tipos e status
+
+- **Tipos:** **Determinate** (com percentual) e **Indeterminate** (sem percentual, em movimento contínuo).
+- **Status:** **Default**, **Success** e **Error**.
+
+<img src={pcTypes} alt="Progress Circular lado a lado: Indeterminate, Determinate com 75%, Success com 100% e Error." style={{ maxWidth: '540px' }} />
+
+### Comportamento
+
+- No tipo determinado, o arco cresce no sentido horário.
+- Ao concluir, mostre o status **Success**; em caso de falha, **Error**, acompanhado de uma mensagem.
+- Se o percentual não for confiável, use o tipo indeterminado.
+
+## Boas práticas
+
+- Sempre que possível, acompanhe o indicador de um texto que diga o que está carregando.
+- Não use vários Progress Circular para a mesma operação.
+- Não mantenha o indicador visível depois que o processo terminou.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Progress Circular/--background-color-tray` | Trilha |
+| `Ani Progress Circular/--background-color-indicator` | Arco de progresso |
+| `Ani Progress Circular/--background-color-indicator-success` | Arco no sucesso |
+| `Ani Progress Circular/--background-color-tray-error` | Trilha no erro |
+| `Ani Progress Circular/--background-color-indicator-error` | Arco no erro |
+| `Ani Progress Circular/--color-icon-error` | Ícone de erro |
+| `Ani Progress Circular/--text-color` | Texto do percentual |
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, valor, tipo, status, eventos e Live Demo do Progress Circular.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Use `role="progressbar"` com `aria-valuenow`, `aria-valuemin` e `aria-valuemax` no tipo determinado.
+- No tipo indeterminado, omita `aria-valuenow`.
+- Dê um nome acessível que diga o que está em andamento ("Enviando arquivo").
+- Anuncie a conclusão ou o erro com uma região `aria-live`.
+- Respeite `prefers-reduced-motion` na animação.
+
+</TabItem>
+
+</Tabs>

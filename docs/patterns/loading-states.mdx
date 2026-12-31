@@ -1,0 +1,114 @@
+---
+id: loading-states
+title: Estados de carregamento
+sidebar_label: Estados de carregamento
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "../components/helpers/components/best-practices.tsx";
+import loadingImg from './img/loading-states/loading.png';
+import skeletonImg from './img/loading-states/skeleton.png';
+import progressBarImg from './img/loading-states/progress-bar.png';
+import progressCircularImg from './img/loading-states/progress-circular.png';
+import photoLoadingImg from './img/loading-states/photo-loading.png';
+import lsDo1 from './img/loading-states/loading-states-do-1.png';
+import lsDont1 from './img/loading-states/loading-states-dont-1.png';
+
+# <h1 style={{ fontSize: "3rem" }}>Estados de carregamento</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+Este padrão orienta a escolha do indicador certo enquanto algo carrega ou é processado. O Animalia DS tem cinco formas: [Skeleton](/docs/components/skeleton), [Loading](/docs/components/loading), [Progress Bar](/docs/components/progress-bar), [Progress Circular](/docs/components/progress-circular) e o carregamento do [Photo](/docs/components/photo).
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Composição', value: 'composition'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Como escolher
+
+| Situação | Indicador |
+| --- | --- |
+| Primeiro carregamento de uma página ou área com estrutura conhecida | [Skeleton](/docs/components/skeleton) |
+| Ação rápida, sem progresso mensurável, que bloqueia uma área | [Loading](/docs/components/loading) com [Overlay](/docs/components/overlay) |
+| Processo longo com progresso conhecido, como importar ou exportar | [Progress Bar](/docs/components/progress-bar) |
+| Progresso em espaço pequeno, como card ou item de upload | [Progress Circular](/docs/components/progress-circular) |
+| Envio ou salvamento da foto de perfil | Carregamento do [Photo](/docs/components/photo) |
+
+### Regras de tempo
+
+- **Menos de 1 segundo:** não mostre indicador.
+- **De 1 a 10 segundos:** Skeleton ou Loading.
+- **Mais de 10 segundos:** indicador com progresso e, se possível, a opção de cancelar.
+
+## Boas práticas
+
+<BestPracticesComponent
+  doImg={lsDo1}
+  doAlt="Formulário em carregamento com Skeleton no formato dos campos."
+  doDescription="No primeiro carregamento, use o Skeleton no formato do conteúdo que vai aparecer."
+  dontImg={lsDont1}
+  dontAlt="Área de formulário com apenas um Loading isolado no centro."
+  dontDescription="Não use um Loading isolado para carregar uma página inteira. A pessoa não sabe o que está por vir."
+/>
+
+- Use um único indicador por área.
+- Diga o que está carregando quando a espera for longa ("Importando 1.200 registros").
+- Se o carregamento falhar, troque o indicador por uma mensagem de erro com a opção de tentar de novo.
+
+</TabItem>
+
+<TabItem value="composition">
+
+## Skeleton
+
+Composições prontas no formato dos componentes que vão aparecer.
+
+<img src={skeletonImg} alt="Composições de Skeleton lado a lado: Breadcrumb, Link, Label, Buttons, campos de texto, tabela e menus." style={{ maxWidth: '100%' }} />
+
+## Loading
+
+Indicador circular sem progresso, nos tamanhos **Extra Small**, **Small**, **Medium** e **Large**. Sobre uma área, ele é combinado com o [Overlay](/docs/components/overlay).
+
+<img src={loadingImg} alt="Loading lado a lado nos tamanhos Extra Small, Small, Medium e Large." style={{ maxWidth: '484px' }} />
+
+## Progress Bar
+
+Barra horizontal com rótulo e percentual. Tem os tipos **Indeterminate** e **Determinate**, e os status de sucesso e erro.
+
+<img src={progressBarImg} alt="Progress Bar lado a lado: Indeterminate, Determinate com 33%, Success com 100% e Error com mensagem." style={{ maxWidth: '100%' }} />
+
+## Progress Circular
+
+Versão compacta do progresso, com os mesmos tipos e status.
+
+<img src={progressCircularImg} alt="Progress Circular lado a lado: Indeterminate, Determinate, Success e Error." style={{ maxWidth: '540px' }} />
+
+## Carregamento do Photo
+
+Sobreposição com Loading sobre a área da foto, nos estados **Loading** e **Saving**.
+
+<img src={photoLoadingImg} alt="Carregamento do Photo lado a lado nos estados Loading (Carregando foto) e Saving (Salvando foto)." style={{ maxWidth: '600px' }} />
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Marque a área em carregamento com `aria-busy="true"` e anuncie o início e o fim em uma região `aria-live`.
+- Indicadores com progresso usam `role="progressbar"` com `aria-valuenow`, `aria-valuemin` e `aria-valuemax`.
+- Esconda os blocos do Skeleton dos leitores de tela (`aria-hidden="true"`).
+- Respeite `prefers-reduced-motion` nas animações de brilho e rotação.
+- Não mova o foco durante o carregamento; quando ele terminar, mantenha o foco onde a pessoa estava.
+
+</TabItem>
+
+</Tabs>

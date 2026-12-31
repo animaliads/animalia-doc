@@ -1,0 +1,132 @@
+---
+title: Avatar
+sidebar_label: Avatar
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "./helpers/components/best-practices.tsx";
+import avatarAnatomy from "./img/avatar/avatar-anatomy.png";
+import avatarTypes from "./img/avatar/avatar-types.png";
+import avatarSizes from "./img/avatar/avatar-sizes.png";
+import avatarDo1 from "./img/avatar/avatar-do-1.png";
+import avatarDont1 from "./img/avatar/avatar-dont-1.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Avatar</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Avatar` representa a identidade de uma pessoa por meio de uma foto ou de um ícone genérico. Ele aparece em listas, cabeçalhos, comentários e áreas de perfil.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para identificar visualmente quem criou, editou ou é responsável por um conteúdo.
+- Em listas de pessoas, comentários, cards de tarefa e no menu de usuário da [Toolbar](/docs/components/toolbar).
+- Quando a foto ajuda a reconhecer a pessoa mais rápido do que apenas o nome.
+
+### Quando não usar
+
+- Para representar empresas, produtos ou arquivos; use um [Icon](/docs/components/icon) ou uma imagem específica.
+- Como único meio de identificar alguém; o nome deve estar disponível em texto.
+- Para indicar status sem um texto ou rótulo acessível que explique o significado.
+
+### Anatomia
+
+<img src={avatarAnatomy} alt="Anatomia do Avatar com três marcadores: fundo, ícone central e borda." style={{ maxWidth: '360px' }} />
+
+1. **Fundo:** área circular que recebe a foto ou a cor de fundo do ícone.
+2. **Ícone:** representação genérica de pessoa usada quando não há foto.
+3. **Borda:** contorno sutil que separa o Avatar do fundo da interface.
+
+### Tipos
+
+O Avatar tem dois tipos: **Photo**, com a foto da pessoa, e **Icon**, com o ícone genérico, usado quando não há foto.
+
+<img src={avatarTypes} alt="Avatar do tipo Photo ao lado do Avatar do tipo Icon." style={{ maxWidth: '340px' }} />
+
+### Tamanhos
+
+São cinco tamanhos: **Extra Small**, **Small**, **Medium**, **Large** e **Extra Large**.
+
+<img src={avatarSizes} alt="Avatares com foto lado a lado, do Extra Small ao Extra Large." style={{ maxWidth: '700px' }} />
+
+:::note Em evolução
+O UI Kit tem uma prévia (Coming Soon) com variantes de iniciais, múltiplas pessoas, estados de foco e carregamento e um selo de status (Ativo, Ausente e Não perturbe). Essas variantes ainda não estão publicadas.
+:::
+
+### Comportamento e responsividade
+
+- O Avatar mantém a proporção circular em todos os tamanhos.
+- Quando a foto falha ao carregar, exiba o tipo **Icon** no mesmo tamanho.
+- Em listas e grupos, use o mesmo tamanho para todos os itens.
+- O Avatar não muda de tamanho conforme a largura da tela; escolha o tamanho pelo contexto.
+
+## Boas práticas
+
+<BestPracticesComponent
+  doImg={avatarDo1}
+  doAlt="Quatro avatares do mesmo tamanho alinhados lado a lado."
+  doDescription="Mantenha o mesmo tamanho de Avatar em um mesmo grupo ou lista."
+  dontImg={avatarDont1}
+  dontAlt="Quatro avatares de tamanhos diferentes lado a lado."
+  dontDescription="Não misture tamanhos diferentes no mesmo grupo; isso cria uma falsa hierarquia entre as pessoas."
+/>
+
+- Use fotos recortadas no rosto, com bom contraste.
+- Mostre o nome da pessoa ao lado do Avatar ou em um [Tooltip](/docs/components/tooltip).
+- Não aplique filtros, bordas coloridas ou formas diferentes do círculo.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Avatar/--background` | Fundo do Avatar do tipo ícone |
+| `Ani Avatar/--outline-color` | Borda do Avatar |
+| `Ani Avatar/--icon-color` | Cor do ícone genérico |
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, propriedades de tamanho e tipo, fallback de imagem e Live Demo do Avatar.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Quando o Avatar for a única identificação da pessoa, ofereça um texto alternativo com o nome (por exemplo, `alt="Foto de Maria Souza"`).
+- Quando o nome já estiver visível ao lado, trate a imagem como decorativa (`alt=""`) para não repetir a leitura.
+- Se o Avatar for interativo (abrir perfil ou menu), ele precisa de nome acessível, foco visível e acionamento por teclado.
+- Status representados por cor também precisam de texto equivalente.
+
+</TabItem>
+
+</Tabs>

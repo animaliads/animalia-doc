@@ -1,0 +1,94 @@
+---
+title: Rating
+sidebar_label: Rating
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import ratingTypes from "./img/rating/rating-types.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Rating</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Rating` permite ver ou dar uma nota a um conteúdo, produto ou serviço, em uma escala de estrelas ou de números. Ele serve tanto para coletar avaliações quanto para exibir notas já registradas.
+
+</div>
+
+:::note Em construção
+O Rating está na seção **Sneak Peek (Coming Soon)** do UI Kit e ainda não foi publicado na biblioteca. Esta página descreve a proposta atual, que pode mudar.
+:::
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para coletar uma avaliação rápida, como a satisfação com um atendimento.
+- Para exibir a nota média de um item em listas ou em páginas de detalhe.
+
+### Quando não usar
+
+- Para perguntas que pedem resposta descritiva; use o [Text Area](/docs/components/textarea).
+- Para escolhas sem ordem entre si; use o [Radio Group](/docs/components/radiogroup).
+
+### Anatomia
+
+1. **Rótulo opcional:** a pergunta ou o nome da avaliação.
+2. **Escala:** conjunto de estrelas ou de números.
+3. **Legenda opcional:** texto que explica a nota ou mostra a média.
+
+### Tipos
+
+- **Number interativo:** escala numérica em que a pessoa escolhe a nota.
+- **Star interativo:** escala de estrelas em que a pessoa escolhe a nota.
+- **Star somente leitura:** exibe uma nota já registrada, com a quantidade de avaliações.
+
+<img src={ratingTypes} alt="Rating lado a lado: escala numérica interativa de 1 a 5, cinco estrelas interativas e estrela somente leitura com a quantidade de avaliações." style={{ maxWidth: '795px' }} />
+
+### Comportamento
+
+- No tipo interativo, passar o cursor mostra uma prévia da nota e o clique confirma.
+- Se o contexto permitir, clicar de novo na mesma nota limpa a escolha.
+- No modo somente leitura, notas fracionadas podem aparecer como estrelas parciais.
+
+## Boas práticas
+
+- Explique o que significa cada extremo da escala ("1 = Muito insatisfeito").
+- Mostre a quantidade de avaliações junto da média.
+- Use a mesma escala em todo o produto.
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, tipo, escala, valor, modo somente leitura, eventos e Live Demo do Rating.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- No modo interativo, trate a escala como um grupo de opções (`role="radiogroup"`) com nome acessível.
+- Cada opção precisa de um rótulo em texto, como "3 de 5 estrelas".
+- As setas do teclado mudam a nota.
+- No modo somente leitura, ofereça a nota em texto, como "Nota 4,5 de 5".
+
+</TabItem>
+
+</Tabs>

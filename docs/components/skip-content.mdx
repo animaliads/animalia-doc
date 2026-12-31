@@ -1,0 +1,84 @@
+---
+title: Skip Content
+sidebar_label: Skip Content
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import skipStates from "./img/skip-content/skip-content-states.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Skip Content</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Skip Content` é um link de acessibilidade. Ele permite que quem navega pelo teclado pule a navegação repetida e vá direto ao conteúdo principal. O link fica oculto até receber foco.
+
+</div>
+
+:::note Em construção
+O Skip Content está na seção **Sneak Peek (Coming Soon)** do UI Kit e ainda não foi publicado na biblioteca. Esta página descreve a proposta atual, que pode mudar.
+:::
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Em todas as páginas que têm navegação repetida antes do conteúdo, como [Menu](/docs/components/menu), [Navbar](/docs/components/navbar) ou [Toolbar](/docs/components/toolbar).
+
+### Anatomia
+
+1. **Botão:** link com o texto "Ir para conteúdo principal", que aparece no topo da página ao receber foco.
+
+### Estados
+
+O Skip Content tem os estados **Default**, visível ao receber foco, **Hover** e **Pressed**.
+
+<img src={skipStates} alt="Botão Ir para conteúdo principal lado a lado nos estados Default, Hover e Pressed." style={{ maxWidth: '915px' }} />
+
+### Comportamento
+
+- É o primeiro elemento focável da página.
+- Fica fora da tela até receber foco pelo `Tab`; nesse momento, aparece no canto superior.
+- Ao ser acionado, move o foco para o início do conteúdo principal.
+
+## Boas práticas
+
+- Use um texto claro e direto, como "Ir para conteúdo principal".
+- Se a página tiver várias áreas importantes, ofereça poucos links de salto, como conteúdo e busca.
+- Não esconda o link de um jeito que o impeça de aparecer no foco: `display: none` bloqueia o acesso.
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, alvo do salto, texto e Live Demo do Skip Content.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Atende ao critério [WCAG 2.4.1 Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html).
+- O destino do link deve ser o elemento `main`, ou ter `tabindex="-1"`, para receber o foco.
+- Quando aparece, o link precisa de contraste e foco visível.
+- Oculte o link com técnicas que o mantêm acessível, como posicioná-lo fora da tela, e nunca com `display: none`.
+
+</TabItem>
+
+</Tabs>

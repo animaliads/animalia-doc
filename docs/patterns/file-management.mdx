@@ -1,0 +1,88 @@
+---
+id: file-management
+title: Gestão de arquivos
+sidebar_label: Gestão de arquivos
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import downloadImg from './img/file-management/download.png';
+import photoEditImg from './img/file-management/photo-edit.png';
+
+# <h1 style={{ fontSize: "3rem" }}>Gestão de arquivos</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+Este padrão cobre os fluxos de enviar, baixar e editar arquivos. Ele combina o [File Uploader](/docs/components/file-uploader), o **Download** (`Ani Download`), o fluxo de foto de perfil (`Ani Photo Edit` e `Ani Photo Adjust`), a partir do [Photo](/docs/components/photo), e os indicadores de [Estados de carregamento](/docs/patterns/loading-states).
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Composição', value: 'composition'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Como escolher
+
+| Situação | Solução |
+| --- | --- |
+| Enviar um ou mais arquivos em um formulário | [File Uploader](/docs/components/file-uploader) |
+| Disponibilizar um ou mais arquivos para baixar | Download |
+| Trocar a foto de perfil | [Photo](/docs/components/photo), que abre o Photo Edit e o Photo Adjust |
+
+## Boas práticas
+
+- Informe os formatos e o tamanho máximo aceitos antes do envio.
+- Mostre o nome e o tamanho do arquivo enviado ou disponível para download.
+- Valide o arquivo assim que ele é escolhido e explique o erro com o que fazer ("Envie um arquivo JPG ou PNG de até 5 MB").
+- Mostre o progresso em envios demorados e permita cancelar.
+- Não apague o arquivo já enviado se a pessoa escolher outro inválido.
+
+</TabItem>
+
+<TabItem value="composition">
+
+## Envio de arquivos
+
+O [File Uploader](/docs/components/file-uploader) combina rótulo e texto de apoio, a área para soltar arquivos e um [Button](/docs/components/button) secundário para escolher arquivos. Ele segue o padrão [Input](/docs/patterns/input).
+
+## Download
+
+O Download mostra o ícone do arquivo, o nome e o tamanho, além do botão **Download**. Tem os tipos **Single**, para um arquivo, e **Multiple**, para vários arquivos selecionados, e os estados **Default**, **Loading** e **Disabled**.
+
+<img src={downloadImg} alt="Download lado a lado: Single, Multiple, Loading e Disabled." style={{ maxWidth: '100%' }} />
+
+## Foto de perfil
+
+O fluxo começa no [Photo](/docs/components/photo) e tem duas etapas:
+
+1. **Photo Edit:** modal para enviar, ver e remover a foto, com os botões **Ajustar** e **Nova foto**. Estados: **Empty**, **Empty With Help**, **Filled**, **Format Error** e **Size Error**.
+2. **Photo Adjust:** recorte com grade, rotação e os botões **Cancelar** e **Salvar foto**.
+
+<img src={photoEditImg} alt="Modal Foto do perfil lado a lado nos estados Empty, Empty With Help, Filled, Format Error e Size Error." style={{ maxWidth: '100%' }} />
+
+### Comportamento
+
+- Durante o envio e o salvamento, a área mostra o carregamento do Photo (Loading e Saving).
+- Erros de formato e tamanho aparecem dentro do modal, sem fechá-lo.
+- Depois de salvar, o modal fecha e o Photo mostra a nova foto.
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- A área de soltar arquivos precisa ter um botão equivalente, acessível pelo teclado.
+- Anuncie o progresso, o sucesso e os erros do envio em uma região `aria-live`.
+- O botão de download deve dizer qual arquivo será baixado ("Baixar relatorio.pdf, 14 MB").
+- O modal do Photo Edit prende o foco enquanto aberto e o devolve ao Photo ao fechar.
+- O recorte do Photo Adjust precisa de controles por teclado para mover, ampliar e girar.
+
+</TabItem>
+
+</Tabs>
