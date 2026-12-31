@@ -6,6 +6,23 @@ sidebar_position: 5
 
 # Changelog
 
+## 2.2.0
+Dezembro de 2026
+### Novidades
+- **18 novos componentes documentados:** guias completos para *Avatar, Button Group, Context Tabs, Filter Chip, Floating Action Button, Number, Photo, Pop-up, Progress Circular, Rating, Rich Text, Scroll, Skeleton, Skip Content, Splitter, Timer, Toaster Inline* e *Tree View*.
+- **Seção Padrões:** a antiga seção *Comportamentos* passa a se chamar *Padrões* e se divide em **Comportamento** (*Input* e *Notificação*) e **Composição**, com seis padrões novos: *Estrutura da aplicação, Cabeçalho de página, Listagem e coleções, Dashboard, Estados de carregamento* e *Gestão de arquivos*.
+- **Imagens no tema Animalia:** anatomias, variações, estados e boas práticas dos novos conteúdos usam o tema Animalia, com fundo branco e as variações lado a lado.
+
+### Melhorias
+- **Input e Notificação revisados:** novo formato com abas *Uso, Composição* e *Acessibilidade*, anatomia comum dos campos e inclusão de *Toaster Inline, Modal/Feedback* e *Onboarding*.
+- **Widget no padrão Dashboard:** o conteúdo do *Widget* agora faz parte do padrão *Dashboard*, com anatomia e exemplo de composição.
+- **Grid em Fundamentos:** a página *Grid System* saiu de Componentes e agora está em *Fundamentos*.
+
+### Correções e ajustes
+- Os títulos das categorias no menu lateral agora ficam alinhados à esquerda.
+
+---
+
 ## 2.1.0 
 Novembro de 2026
 ### Novidades

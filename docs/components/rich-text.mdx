@@ -1,0 +1,134 @@
+---
+title: Rich Text
+sidebar_label: Rich Text
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "./helpers/components/best-practices.tsx";
+import rtAnatomy from "./img/rich-text/rich-text-anatomy.png";
+import rtFloat from "./img/rich-text/rich-text-float.png";
+import rtDo1 from "./img/rich-text/rich-text-do-1.png";
+import rtDont1 from "./img/rich-text/rich-text-dont-1.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Rich Text</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Rich Text` é um editor de texto formatado. Ele permite criar e editar conteúdos com estilos como negrito, itálico, listas, links, imagens e tabelas.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para descrições, comentários, e-mails ou documentos em que a formatação ajuda a leitura.
+- Quando o conteúdo será exibido depois com a mesma formatação.
+
+### Quando não usar
+
+- Para texto simples sem formatação; use o [Text Area](/docs/components/textarea).
+- Para respostas curtas de uma linha; use o [Text Field](/docs/components/textfield).
+
+### Anatomia
+
+<img src={rtAnatomy} alt="Anatomia do Rich Text com quatro marcadores: rótulo, barra de ferramentas, área de edição e contador de caracteres." style={{ maxWidth: '100%' }} />
+
+1. **Rótulo:** nome do campo (opcional no Figma, mas recomendado).
+2. **Barra de ferramentas:** desfazer e refazer, estilos de texto, cor, destaque, link, imagem, anexo, código, tabela e alinhamento.
+3. **Área de edição:** onde o conteúdo é escrito.
+4. **Contador:** quantidade de caracteres usados e o limite (opcional).
+
+O Rich Text segue a anatomia comum dos campos descrita no padrão [Input](/docs/patterns/input).
+
+### Estados
+
+O editor tem os estados **Default** e **Error**. No erro, a borda muda de cor e a mensagem aparece abaixo da área de edição.
+
+### Elementos flutuantes
+
+O `Ani Rich Text/Float` reúne os menus que se abrem a partir da barra: **Icon Dropdown**, **Floating Toolbar** e **Color Selector**, nos tamanhos **Small** e **Medium**.
+
+<img src={rtFloat} alt="Menus flutuantes do Rich Text lado a lado: Icon Dropdown, Floating Toolbar e Color Selector." style={{ maxWidth: '100%' }} />
+
+### Comportamento e responsividade
+
+- Os botões da barra mostram o estado ativo quando o texto selecionado tem aquele estilo.
+- Em larguras reduzidas, os comandos menos usados vão para o menu "mais" (⋮).
+- A área de edição cresce até um limite e depois rola.
+
+## Boas práticas
+
+<BestPracticesComponent
+  doImg={rtDo1}
+  doAlt="Rich Text com rótulo Descrição do chamado e contador de caracteres."
+  doDescription="Mostre o rótulo e, quando houver limite, o contador de caracteres."
+  dontImg={rtDont1}
+  dontAlt="Rich Text sem rótulo e sem contador."
+  dontDescription="Não use o editor sem rótulo. A pessoa precisa saber o que escrever ali."
+/>
+
+- Ofereça só os comandos que fazem sentido para o contexto.
+- Preserve o conteúdo em caso de erro de envio.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Rich Text/--background-color` | Fundo da área de edição |
+| `Ani Rich Text/--border-color` | Borda do editor |
+| `Ani Rich Text/--border-radius` | Raio do editor |
+| `Ani Rich Text/--border-radius-toolbar` | Raio da barra e dos itens |
+| `Ani Rich Text/--color-icon` | Ícones da barra |
+| `Ani Rich Text/--color-text` | Texto dos itens da barra |
+| `Ani Rich Text/--border-radius-focus` | Raio do anel de foco |
+| `Ani Rich Text/--color-outline-focus` | Anel de foco |
+| `Ani Rich Text/--border-color-error` | Borda no erro |
+| `Ani Rich Text/--border-radius-color-selector` | Raio do seletor de cores |
+
+Os menus flutuantes usam as variáveis de `Ani Listbox`.
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, comandos da barra, formato de saída (HTML/Markdown), limite, eventos e Live Demo do Rich Text.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- A área de edição precisa de `role="textbox"`, `aria-multiline="true"` e nome acessível vindo do rótulo.
+- A barra deve usar `role="toolbar"`, com navegação por setas entre os botões.
+- Todos os botões de ícone precisam de nome acessível e de `aria-pressed` quando forem de alternância.
+- Ofereça atalhos de teclado comuns (`Ctrl/Cmd + B`, `I`, `U`).
+- Siga o [padrão Toolbar do WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/).
+
+</TabItem>
+
+</Tabs>

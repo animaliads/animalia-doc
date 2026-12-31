@@ -1,0 +1,108 @@
+---
+title: Pop-up
+sidebar_label: Pop-up
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import popupAnatomy from "./img/pop-up/pop-up-anatomy.png";
+import popupPositions from "./img/pop-up/pop-up-positions.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Pop-up</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Pop-up` é um container pequeno que se abre sobre os outros componentes, ancorado ao elemento que o acionou. É recomendado para ações de navegação e listas curtas de opções.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para mostrar um menu curto de navegação ou de ações a partir de um botão ou ícone.
+- Quando o conteúdo é rápido de consultar e não precisa de uma tela própria.
+
+### Quando não usar
+
+- Para formulários ou conteúdo longo; use [Modal](/docs/components/modal) ou [Page Slide](/docs/components/page-slide).
+- Para dicas curtas sobre um elemento; use o [Tooltip](/docs/components/tooltip).
+- Para mensagens do sistema; use o [Toaster](/docs/components/toaster).
+
+### Anatomia
+
+<img src={popupAnatomy} alt="Anatomia do Pop-up com dois marcadores: container com seta e área de conteúdo." style={{ maxWidth: '420px' }} />
+
+1. **Container:** superfície elevada. A seta (tip) aponta para o elemento de origem.
+2. **Conteúdo:** slot que recebe a lista ou o conteúdo do Pop-up.
+
+### Posições
+
+O Pop-up pode abrir em 12 posições: **Top**, **Top Left**, **Top Right**, **Bottom**, **Bottom Left**, **Bottom Right**, **Left**, **Left Top**, **Left Bottom**, **Right**, **Right Top** e **Right Bottom**. A seta é opcional (**Show tip**).
+
+<img src={popupPositions} alt="Doze Pop-ups lado a lado, um para cada posição, com a seta apontando na direção correspondente." style={{ maxWidth: '100%' }} />
+
+### Comportamento e responsividade
+
+- Abre no clique do elemento de origem e fecha ao clicar fora, ao escolher uma opção ou com `Esc`.
+- Se não houver espaço na posição escolhida, o Pop-up deve abrir na posição oposta.
+- Apenas um Pop-up fica aberto por vez.
+
+## Boas práticas
+
+- Mantenha o conteúdo curto; se precisar de rolagem, provavelmente é o componente errado.
+- Use a seta quando a relação com o elemento de origem não for óbvia.
+- Não abra Pop-ups no hover; use o clique.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Pop-up/--background` | Fundo do container e da seta |
+
+:::caution Em validação
+Borda, sombra e raio ainda não têm variáveis próprias identificadas no Figma.
+:::
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, posição, âncora, conteúdo, eventos e Live Demo do Pop-up.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- O elemento de origem deve ter `aria-expanded` e `aria-controls` apontando para o Pop-up.
+- Ao abrir, mova o foco para o primeiro item; ao fechar, devolva o foco para a origem.
+- `Esc` fecha o Pop-up.
+- Para menus de ações, siga o [padrão Menu Button do WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/).
+
+</TabItem>
+
+</Tabs>

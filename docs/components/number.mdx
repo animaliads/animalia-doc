@@ -1,0 +1,133 @@
+---
+title: Number
+sidebar_label: Number
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "./helpers/components/best-practices.tsx";
+import numberAnatomy from "./img/number/number-anatomy.png";
+import numberStates from "./img/number/number-states.png";
+import numberDo1 from "./img/number/number-do-1.png";
+import numberDont1 from "./img/number/number-dont-1.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Number</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Number` é um campo para inserir ou ajustar valores estritamente numéricos, como quantidades, idades ou medidas. Além de digitar, a pessoa pode aumentar ou diminuir o valor com os botões do campo.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para quantidades e valores que fazem sentido somar ou subtrair (itens, parcelas, dias).
+- Quando há limites mínimo e máximo conhecidos.
+- Quando ajustes pequenos são comuns e os botões economizam digitação.
+
+### Quando não usar
+
+- Para códigos que só usam dígitos, como CEP, CPF, telefone ou número de cartão; use o [Text Field](/docs/components/textfield) com máscara.
+- Para valores monetários com formatação própria, quando houver um campo específico.
+- Para escolher entre poucas opções fixas; use [Radio Group](/docs/components/radiogroup) ou [Select](/docs/components/select).
+
+### Anatomia
+
+<img src={numberAnatomy} alt="Anatomia do campo Number com quatro marcadores: rótulo, campo, botões de incremento e texto de ajuda." style={{ maxWidth: '100%' }} />
+
+1. **Rótulo:** nome do campo, com a indicação de obrigatório e o ícone de ajuda opcional.
+2. **Campo:** área onde o valor é digitado.
+3. **Ação final:** botões de somar e subtrair.
+4. **Texto de ajuda:** orientação sobre limites ou formato. É substituído pela mensagem de erro quando há erro.
+
+O Number segue a anatomia comum dos campos descrita no padrão [Input](/docs/patterns/input).
+
+### Estados e tamanhos
+
+Estados: **Default**, **Hover**, **Focus**, **Error**, **Disabled**, **Read-only** e **Loading**. Tamanhos: **Medium** e **Small**. O campo pode aparecer com ou sem texto de ajuda e com ou sem valor preenchido.
+
+<img src={numberStates} alt="Campo Number Quantidade lado a lado nos estados Default, Hover, Focus, Error, Disabled, Read-only e Loading." style={{ maxWidth: '100%' }} />
+
+### Comportamento e responsividade
+
+- Os botões somam ou subtraem um passo definido (por padrão, 1).
+- Ao atingir o mínimo ou o máximo, o botão correspondente fica desabilitado.
+- Valores fora do limite mostram o estado **Error** com uma mensagem que explique o limite.
+- O campo ocupa a largura do container; os botões mantêm a largura fixa.
+
+## Boas práticas
+
+<BestPracticesComponent
+  doImg={numberDo1}
+  doAlt="Campo Number com o rótulo Quantidade, valor 3 e texto de ajuda sobre o máximo por pedido."
+  doDescription="Use o Number para quantidades, com o limite explicado no texto de ajuda."
+  dontImg={numberDont1}
+  dontAlt="Campo Number usado para um CEP, com botões de somar e subtrair."
+  dontDescription="Não use o Number para códigos numéricos como CEP. Somar ou subtrair não faz sentido nesses casos."
+/>
+
+- Informe a unidade no rótulo quando ela não for óbvia ("Peso (kg)").
+- Não apague o valor digitado quando ele estiver fora do limite; mostre o erro e deixe a pessoa corrigir.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**. O Number reutiliza as variáveis de `Ani Text Field` e `Ani Label`.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Label/--text-color` | Rótulo |
+| `Ani Label/--text-color-required` | Indicação de obrigatório |
+| `Ani Text Field/--background` | Fundo do campo |
+| `Ani Text Field/--color` | Borda do campo |
+| `Ani Text Field/--text-color` | Valor digitado |
+| `Ani Text Field/--text-color-placeholder` | Placeholder |
+| `Ani Text Field/--icon-color` | Ícones dos botões |
+| `Ani Text Field/--border-radius` | Raio do campo |
+| `Ani Text Field/--color-focus` | Borda no foco |
+| `Ani Text Field/--outline-color-focus` | Anel de foco |
+| `Ani Text Field/--color-error` | Borda no erro |
+| `Ani Text Field/Help Text E Error/--text-color-help` | Texto de ajuda |
+| `Ani Text Field/Help Text E Error/--text-color-error` | Mensagem de erro |
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, min, max, step, formatação, eventos, validação e Live Demo do Number.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Use `input type="number"` ou `role="spinbutton"` com `aria-valuemin`, `aria-valuemax` e `aria-valuenow`.
+- As setas para cima e para baixo do teclado devem somar e subtrair o passo.
+- Os botões de somar e subtrair precisam de nomes acessíveis ("Aumentar quantidade", "Diminuir quantidade").
+- Associe o rótulo, o texto de ajuda e a mensagem de erro ao campo com `aria-describedby`.
+
+</TabItem>
+
+</Tabs>

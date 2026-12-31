@@ -1,0 +1,119 @@
+---
+title: Photo
+sidebar_label: Photo
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import photoAnatomy from "./img/photo/photo-anatomy.png";
+import photoStates from "./img/photo/photo-states.png";
+import photoLoading from "./img/photo/photo-loading.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Photo</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Photo` é o gatilho da foto de perfil: um [Avatar](/docs/components/avatar) com um selo de edição. Ao ser acionado, ele abre o fluxo de envio e ajuste da foto, descrito no padrão [Gestão de arquivos](/docs/patterns/file-management).
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Em telas de perfil ou cadastro em que a pessoa pode trocar a própria foto ou a de um registro.
+
+### Quando não usar
+
+- Apenas para exibir a foto, sem edição; use o [Avatar](/docs/components/avatar).
+- Para enviar arquivos que não são fotos de perfil; use o [File Uploader](/docs/components/file-uploader).
+
+### Anatomia
+
+<img src={photoAnatomy} alt="Anatomia do Photo com dois marcadores: avatar e selo de edição." style={{ maxWidth: '360px' }} />
+
+1. **Avatar:** mostra a foto atual ou o ícone genérico.
+2. **Selo de edição:** indica que a foto pode ser alterada.
+
+### Estados
+
+O Photo tem os estados **Default**, **Hover**, **Focus** e **Disabled**.
+
+<img src={photoStates} alt="Photo lado a lado nos estados Default, Hover, Focus e Disabled." style={{ maxWidth: '620px' }} />
+
+### Carregamento
+
+Durante o fluxo, o `Ani Photo (Loading)` cobre a área com uma sobreposição e um [Loading](/docs/components/loading). Ele tem dois estados: **Loading**, enquanto a foto carrega, e **Saving**, enquanto a foto é salva.
+
+<img src={photoLoading} alt="Sobreposição de carregamento lado a lado nos estados Loading (Carregando foto) e Saving (Salvando foto)." style={{ maxWidth: '600px' }} />
+
+### Comportamento
+
+- O clique ou a tecla `Enter` abrem o modal de edição (`Ani Photo Edit`).
+- Depois de salvar, o Avatar mostra a nova foto sem recarregar a página.
+- No estado **Disabled**, o selo fica apagado e o clique não abre o fluxo.
+
+## Boas práticas
+
+- Use o Photo só onde a pessoa realmente pode alterar a foto.
+- Mostre a foto nova assim que ela for salva, para confirmar a ação.
+- Não esconda o selo de edição; ele é a pista de que a área é clicável.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Photo/--background` | Fundo do avatar |
+| `Ani Photo/--outline-color` | Borda do avatar |
+| `Ani Photo/--icon-color` | Ícone genérico |
+| `Ani Photo/--badge-background` | Fundo do selo |
+| `Ani Photo/--badge-icon-color` | Ícone do selo |
+| `Ani Photo/--hover-color` | Sobreposição no hover |
+| `Ani Photo/--focus-color` | Anel de foco |
+| `Ani Photo/--icon-color-disabled` | Ícone desabilitado |
+| `Ani Photo/--badge-background-disabled` | Selo desabilitado |
+
+O estado de carregamento usa as variáveis de `Ani Overlay` e `Ani Loading`.
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, abertura do fluxo de edição, eventos e Live Demo do Photo.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- O Photo é um botão: precisa de nome acessível como "Alterar foto de perfil".
+- A foto deve ter texto alternativo com o nome da pessoa.
+- Ao fechar o modal de edição, devolva o foco para o Photo.
+- Anuncie os estados de carregamento e salvamento com uma região `aria-live`.
+
+</TabItem>
+
+</Tabs>

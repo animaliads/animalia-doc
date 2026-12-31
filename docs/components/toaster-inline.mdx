@@ -1,0 +1,124 @@
+---
+title: Toaster Inline
+sidebar_label: Toaster Inline
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "./helpers/components/best-practices.tsx";
+import tiAnatomy from "./img/toaster-inline/toaster-inline-anatomy.png";
+import tiTypes from "./img/toaster-inline/toaster-inline-types.png";
+import tiDo1 from "./img/toaster-inline/toaster-inline-do-1.png";
+import tiDont1 from "./img/toaster-inline/toaster-inline-dont-1.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Toaster Inline</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Toaster Inline` mostra uma mensagem persistente dentro do conteúdo da página, com título, texto de apoio e ações opcionais. Diferente do [Toaster](/docs/components/toaster), ele não flutua nem some sozinho: fica junto do conteúdo a que se refere.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para avisos ligados a uma seção ou formulário, como "Seu plano vence em 3 dias".
+- Para resultados que a pessoa precisa ler com calma e que devem continuar visíveis.
+
+### Quando não usar
+
+- Para confirmações rápidas de uma ação; use o [Toaster](/docs/components/toaster).
+- Para decisões que bloqueiam o fluxo; use o [Modal](/docs/components/modal).
+- Para erros de um campo específico; use a mensagem de erro do próprio campo.
+
+Veja como escolher entre eles no padrão [Notificação](/docs/patterns/notification).
+
+### Anatomia
+
+<img src={tiAnatomy} alt="Anatomia do Toaster Inline com quatro marcadores: indicador de status, ícone, conteúdo e ações." style={{ maxWidth: '100%' }} />
+
+1. **Indicador de status:** faixa colorida à esquerda.
+2. **Ícone de status:** reforça o tipo da mensagem.
+3. **Conteúdo:** título e texto de apoio opcional.
+4. **Ações:** ação opcional e botão de fechar.
+
+### Tipos
+
+São quatro tipos: **Info**, **Success**, **Warning** e **Error**, nos tamanhos **Medium** e **Small**.
+
+<img src={tiTypes} alt="Toaster Inline lado a lado nos tipos Info, Success, Warning e Error." style={{ maxWidth: '100%' }} />
+
+### Comportamento e responsividade
+
+- O Toaster Inline ocupa a largura do container em que está.
+- Continua visível até a pessoa fechar ou até a situação ser resolvida.
+- Em telas estreitas, a ação desce para baixo do texto.
+
+## Boas práticas
+
+<BestPracticesComponent
+  doImg={tiDo1}
+  doAlt="Toaster Inline do tipo Success com o título Pagamento aprovado."
+  doDescription="Use o tipo que corresponde à mensagem: Success para algo que deu certo."
+  dontImg={tiDont1}
+  dontAlt="Toaster Inline do tipo Success com a mensagem Não foi possível salvar."
+  dontDescription="Não use um tipo que contradiz a mensagem. Um erro em verde confunde quem lê."
+/>
+
+- Escreva títulos curtos e diga, no texto de apoio, o que a pessoa pode fazer.
+- Não empilhe vários Toasters Inline na mesma área.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Toaster Inline/--background-{info,success,warning,error}` | Fundo por tipo |
+| `Ani Toaster Inline/--border-color-{tipo}` | Borda por tipo |
+| `Ani Toaster Inline/--color-{tipo}` | Indicador de status por tipo |
+| `Ani Toaster Inline/--color-icon-{tipo}` | Ícone por tipo |
+| `Ani Toaster Inline/--color-text` | Título |
+| `Ani Toaster Inline/--support-color-text` | Texto de apoio |
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, tipo, tamanho, título, texto de apoio, ação, fechar, eventos e Live Demo do Toaster Inline.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Mensagens que aparecem depois de uma ação devem ser anunciadas: use `role="status"` (informativas) ou `role="alert"` (erros).
+- O tipo não pode depender só da cor; o ícone e o texto também devem dizer o tipo.
+- O botão de fechar precisa de nome acessível ("Fechar aviso").
+- Ao fechar, mova o foco para um elemento lógico próximo.
+
+</TabItem>
+
+</Tabs>

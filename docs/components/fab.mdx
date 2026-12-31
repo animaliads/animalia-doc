@@ -1,0 +1,123 @@
+---
+title: Floating Action Button
+sidebar_label: Floating Action Button
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import fabTypes from "./img/fab/fab-types.png";
+import fabStates from "./img/fab/fab-states.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Floating Action Button</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Floating Action Button` (FAB) é um botão flutuante que representa a ação principal e mais frequente de uma tela. Ele fica fixo sobre o conteúdo, geralmente no canto inferior direito.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Para a ação mais importante da tela, que precisa estar disponível mesmo durante a rolagem (por exemplo, "Novo pedido").
+- Para abrir um assistente, como a variante **Lynn**.
+
+### Quando não usar
+
+- Para ações secundárias ou destrutivas.
+- Quando a tela já tem um botão primário visível com a mesma ação.
+- Mais de um FAB na mesma tela.
+
+### Anatomia
+
+1. **Container:** superfície circular que flutua sobre o conteúdo.
+2. **Ícone:** comunica a ação. O FAB não tem rótulo visível.
+3. **Selo (somente Lynn):** indica a presença do assistente.
+
+### Tipos
+
+O FAB tem os tipos **Secondary** e **Tertiary** na variante **Standard**, e a variante **Lynn**, dedicada ao assistente.
+
+<img src={fabTypes} alt="FAB lado a lado nos tipos Secondary, Tertiary e na variante Lynn." style={{ maxWidth: '426px' }} />
+
+### Estados
+
+Todos os tipos têm os estados **Default**, **Hover**, **Focus** e **Pressed**.
+
+<img src={fabStates} alt="FAB secundário lado a lado nos estados Default, Hover, Focus e Pressed." style={{ maxWidth: '516px' }} />
+
+:::note Componente não publicado
+O `Ani FAB` ainda não está publicado na biblioteca do Figma. Confirme com o time antes de usar em produção.
+:::
+
+### Comportamento e responsividade
+
+- O FAB fica fixo em relação à janela e não rola com o conteúdo.
+- Garanta que ele não cubra conteúdo ou ações importantes, principalmente no fim da página.
+- Em telas pequenas, mantenha a margem de segurança das bordas.
+
+## Boas práticas
+
+- Use um ícone universalmente reconhecido para a ação.
+- Mantenha um único FAB por tela.
+- Não use o FAB para ações que pedem confirmação, como excluir.
+- Se a ação precisar de explicação, mostre um [Tooltip](/docs/components/tooltip) no hover e no foco.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani FAB/Secondary/--background` | Fundo do tipo secundário |
+| `Ani FAB/Secondary/--icon-color` | Ícone do tipo secundário |
+| `Ani FAB/Tertiary/--background` | Fundo do tipo terciário |
+| `Ani FAB/Tertiary/--border-color` | Borda do tipo terciário |
+| `Ani FAB/Tertiary/--icon-color` | Ícone do tipo terciário |
+| `Ani FAB/Lynn/--background` | Fundo da variante Lynn |
+| `Ani FAB/Lynn/Icon/--gradient-color-01` a `-04` | Gradiente do ícone Lynn |
+| `Ani FAB/Lynn/Badge/--background` | Fundo do selo Lynn |
+
+Cada tipo também tem variáveis de hover, pressed e anel de foco.
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, ícone, tipo, posição fixa, eventos e Live Demo do FAB.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Como não tem rótulo visível, o FAB precisa de `aria-label` que descreva a ação ("Criar novo pedido").
+- Ele deve estar na ordem de foco de forma previsível, normalmente depois do conteúdo principal.
+- O anel de foco precisa ter contraste suficiente sobre qualquer fundo.
+- A área de toque deve ter pelo menos 44 × 44 px.
+
+</TabItem>
+
+</Tabs>

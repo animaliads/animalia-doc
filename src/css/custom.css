@@ -243,3 +243,12 @@ html[data-theme="dark"] .button-tabs-sticky::before {
   padding: 1rem;
   borderRadius: 8px;
 }
+/* Sidebar: rótulos de categoria alinhados à esquerda */
+.menu__list-item-collapsible .menu__link {
+  text-align: left;
+  justify-content: space-between;
+}
+
+.menu__list-item-collapsible .menu__link > span {
+  text-align: left;
+}

@@ -1,0 +1,98 @@
+---
+id: collections
+title: Listagem e coleções
+sidebar_label: Listagem e coleções
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import listItemImg from './img/collections/list-item.png';
+import kanbanCardImg from './img/collections/kanban-card.png';
+import tableImg from './img/collections/table.png';
+
+# <h1 style={{ fontSize: "3rem" }}>Listagem e coleções</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+Este padrão reúne as formas de apresentar uma coleção de registros: lista, Kanban e tabela. Todas combinam os mesmos componentes de busca, filtro, ordenação e paginação em volta dos itens.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Composição', value: 'composition'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Como escolher
+
+| Formato | Quando usar |
+| --- | --- |
+| **Lista (List View)** | Registros com poucas informações, lidos de cima para baixo, com ação rápida por item. |
+| **Kanban** | Registros que passam por etapas, quando a pessoa precisa ver e mover o andamento. |
+| **[Table](/docs/components/table)** | Muitos registros com vários atributos para comparar, ordenar e filtrar. |
+
+### Quando não usar
+
+- Para hierarquias com níveis; use o [Tree View](/docs/components/tree-view).
+- Para poucos indicadores resumidos; use o padrão [Dashboard](/docs/patterns/dashboard).
+
+## Boas práticas
+
+- Mostre primeiro as informações que ajudam a reconhecer o registro (nome, código, status).
+- Mantenha os filtros aplicados visíveis, com [Filter Chips](/docs/components/filter-chip), e ofereça "Limpar filtros".
+- Preveja os estados vazio, carregando ([Skeleton](/docs/components/skeleton)) e erro.
+- Use [Pagination](/docs/components/pagination) ou "Carregar mais" quando a coleção for grande, nunca os dois ao mesmo tempo.
+
+</TabItem>
+
+<TabItem value="composition">
+
+## Estrutura comum
+
+1. **Barra de controles:** [Search](/docs/components/search), [Filter Chip](/docs/components/filter-chip) e ordenação ([Dropdown](/docs/components/dropdown)).
+2. **Coleção:** itens de lista, cards de Kanban ou linhas da tabela.
+3. **Rodapé:** [Pagination](/docs/components/pagination) ou botão "Carregar mais".
+
+## Lista (List View)
+
+A lista empilha itens (`Ani List Item`), com ações rápidas opcionais e "Carregar mais" no fim. Cada item combina [Checkbox](/docs/components/checkbox), [Avatar](/docs/components/avatar) ou ícone, [Tag](/docs/components/tag), título, texto de apoio e um botão de ação. O item tem os estados **Default**, **Hover**, **Focus** e **Selected**.
+
+<img src={listItemImg} alt="Item de lista Pedido 1023 lado a lado nos estados Default, Hover, Focus e Selected." style={{ maxWidth: '100%' }} />
+
+## Kanban
+
+O Kanban organiza cards em colunas por etapa. Cada card (`Ani Kanban/Card`) traz Tags, título, descrição, atributos, prioridade e ações. O card tem os estados **Default**, **Hover**, **Focus** e **Selected**.
+
+<img src={kanbanCardImg} alt="Card de Kanban lado a lado nos estados Default, Hover, Focus e Selected." style={{ maxWidth: '100%' }} />
+
+## Tabela
+
+A [Table](/docs/components/table) tem os tipos **View**, somente leitura, e **Interactive**, com seleção, linhas expansíveis e ações por linha.
+
+<img src={tableImg} alt="Tabela do tipo View ao lado da tabela do tipo Interactive." style={{ maxWidth: '100%' }} />
+
+### Comportamento e responsividade
+
+- Busca e filtros atualizam a coleção sem recarregar a página e mostram a quantidade de resultados.
+- Em telas pequenas, a tabela pode virar lista, e o Kanban passa a mostrar uma coluna por vez.
+- A seleção de vários itens mostra as ações em lote na barra de controles.
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Listas usam `ul`/`li` (ou `role="list"`), e tabelas usam a marcação semântica de tabela, com cabeçalhos.
+- Anuncie a quantidade de resultados depois de buscar ou filtrar, com uma região `aria-live`.
+- No Kanban, mover cards precisa de uma alternativa por teclado, como um menu "Mover para".
+- Ações por item precisam de nomes específicos ("Abrir Pedido 1023").
+- Ao carregar mais itens, mantenha o foco na posição atual.
+
+</TabItem>
+
+</Tabs>

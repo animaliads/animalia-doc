@@ -1,0 +1,124 @@
+---
+title: Timer
+sidebar_label: Timer
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import timerTypes from "./img/timer/timer-types.png";
+
+# <h1 style={{ fontSize: "3rem" }}>Timer</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+O `Timer` é o seletor de horário. Ele permite escolher hora e minuto em colunas roláveis e, se necessário, segundos ou o período AM/PM. É a lista que se abre a partir do [Timepicker](/docs/components/timepicker).
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Estilização', value: 'custom-properties'},
+  {label: 'Código', value: 'dev'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Dentro do Timepicker, para escolher um horário sem digitar.
+- Quando o horário precisa seguir intervalos definidos, como de 5 em 5 minutos.
+
+### Quando não usar
+
+- Para durações longas ou datas; use o [Datepicker](/docs/components/datepicker).
+- Quando a pessoa sabe o horário exato e digitar é mais rápido; nesse caso, ofereça o campo de texto do Timepicker.
+
+### Anatomia
+
+1. **Coluna de horas.**
+2. **Coluna de minutos.**
+3. **Coluna de segundos (opcional).**
+4. **Coluna de período AM/PM (opcional).**
+5. **Célula:** cada valor da coluna. A célula selecionada fica destacada.
+
+### Tipos
+
+- **Horas e minutos:** o formato padrão.
+- **Com segundos:** inclui a coluna de segundos.
+- **Com AM/PM:** inclui a coluna de período, para o formato de 12 horas.
+
+Todos os tipos existem nos tamanhos **Medium** e **Small**.
+
+<img src={timerTypes} alt="Timer lado a lado em três tipos: horas e minutos, com segundos e com AM/PM." style={{ maxWidth: '726px' }} />
+
+:::note Componente não publicado
+O `Ani Timer` ainda não está publicado na biblioteca do Figma. Confirme com o time antes de usar em produção.
+:::
+
+### Estados da célula
+
+As células têm os estados **Default**, **Hover**, **Pressed**, **Focus**, **Selected** e **Disabled**.
+
+### Comportamento
+
+- Cada coluna rola de forma independente.
+- Valores fora do intervalo permitido aparecem no estado **Disabled**.
+- O horário escolhido aparece no campo do Timepicker assim que a última coluna é selecionada.
+
+## Boas práticas
+
+- Use o formato de horário do idioma da pessoa (24 horas no português do Brasil).
+- Mostre segundos apenas quando forem realmente necessários.
+- Mantenha o horário atual ou o já escolhido visível ao abrir o seletor.
+
+</TabItem>
+
+<TabItem value="custom-properties">
+
+## Referência de variáveis do Figma
+
+Estas variáveis descrevem a composição visual no Figma e **não devem ser interpretadas como custom properties CSS públicas**.
+
+| Variável no Figma | Aplicação observada |
+| --- | --- |
+| `Ani Timer/Base/--border-radius` | Raio das células |
+| `Ani Timer/Base/--border-radius-focus` | Raio do anel de foco |
+| `Ani Timer/Display/--color` | Texto das células |
+| `Ani Timer/Display/--color-hover` | Fundo no hover |
+| `Ani Timer/Display/--background-pressed` | Fundo pressionado e selecionado |
+| `Ani Timer/Display/--color-disabled` | Texto desabilitado |
+| `Ani Timer/Display/--outline-color-focus` | Anel de foco |
+| `Ani Listbox/--background` | Fundo do container |
+| `Ani Listbox/--border-color` | Borda do container |
+| `Ani Listbox/--shadow-color` | Sombra do container |
+
+</TabItem>
+
+<TabItem value="dev">
+
+## Código
+
+:::info Em breve
+A documentação de implementação deste componente estará disponível em breve.
+:::
+
+{/*
+TODO(dev-docs): documentar pacote, tag, formato 12/24h, segundos, intervalo, limites, eventos e Live Demo do Timer.
+*/}
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Cada coluna deve ser uma lista navegável (`role="listbox"`) com nome acessível ("Horas", "Minutos").
+- As setas para cima e para baixo mudam o valor; `Tab` passa para a próxima coluna.
+- A célula selecionada usa `aria-selected="true"`.
+- Anuncie o horário completo escolhido.
+
+</TabItem>
+
+</Tabs>

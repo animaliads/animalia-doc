@@ -1,115 +1,149 @@
 ---
 id: notification
-sidebar_position: 3
+title: Notificação
+sidebar_label: Notificação
+wrapperClassName: doc-page-left
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BestPracticesComponent from "../components/helpers/components/best-practices.tsx";
 import notificationAnatomy from './img/notification/notification-anatomy.png';
+import toasterImg from './img/notification/toaster.png';
+import toasterInlineImg from './img/notification/toaster-inline.png';
+import modalFeedbackImg from './img/notification/modal-feedback.png';
+import onboardingImg from './img/notification/onboarding.png';
+import notifDo1 from './img/notification/notification-do-1.png';
+import notifDont1 from './img/notification/notification-dont-1.png';
 
-# Notification
+# <h1 style={{ fontSize: "3rem" }}>Notificação</h1>
 
-## Visão geral
+<div style={{ maxWidth: '60%' }}>
 
-`Notification`, ou notificações, são mensagens que oferecem informações e insights para as pessoas usuárias durante a utilização de uma solução,
-possibilitando que decidam ignorar ou dar atenção ao aviso — com maior ou menor liberdade dependendo da variação da notificação. 
+Notificações são mensagens que dão informações às pessoas durante o uso da solução. Conforme o tipo, a pessoa tem mais ou menos liberdade para ignorar o aviso ou dar atenção a ele.
 
-### Quando utilizar
+</div>
 
-A utilização da notificação precisa ocorrer de forma controlada, principalmente quando falamos em notificações que interrompem o fluxo das pessoas usuárias.
-Utilizar o componente que interrompe apenas em momento críticos, que precisam de atenção total da pessoa usuária. A notificação que não interrompe o fluxo,
-pode ser utilizada para passar informações gerais. 
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Composição', value: 'composition'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
 
-## Anatomia
+<TabItem value="design">
 
-Estruturalmente, da `notification` é composta por: 
-- Recipiente
-- Título
-- Mensagem
-- Botão para ação
-- Botão para fechar
+### Quando usar
 
-<img
-  src={notificationAnatomy}
-  alt="Anatomia do componente notification na forma de um retângulo levemente arredondado,
-  tendo um ícone à esquerda, uma mensagem ao lado direito, seguido por um botão do tipo link para ação e um para fechamento."
-/>
+Use notificações de forma controlada, principalmente as que interrompem o fluxo. As que interrompem ficam para momentos críticos, que pedem atenção total. As que não interrompem servem para informações gerais.
 
-> Essa anatomia pode variar de acordo com o componente onde esse comportamento está presente.
+### Como escolher
 
-### Tipos
+| Situação | Componente |
+| --- | --- |
+| Confirmação rápida de uma ação ("Alterações salvas") | [Toaster](/docs/components/toaster) |
+| Aviso persistente ligado a uma seção da página | [Toaster Inline](/docs/components/toaster-inline) |
+| Resultado importante que pede leitura ou decisão | Modal/Feedback ([Modal](/docs/components/modal)) |
+| Apresentar uma tela ou recurso novo | Onboarding |
+| Dica curta sobre um elemento | [Tooltip](/docs/components/tooltip) |
 
-Existem dois principais tipos de notificações, **(1)** sendo notificações que interrompem e **(2)** notificações que não
-interrompem o fluxo da tarefa. Porém existem subcategorias que vamos explorar à seguir:
+### Tipo 1: com interrupção
 
-#### Tipo 1 - Com interrupção: Modal
+#### Modal/Feedback
 
-Quando falamos de notificações que interrompem o fluxo da pessoa usuária, temos a [`modal`](../components/modal.mdx) como
-principal componente que representa este comportamento. A `modal` interrompe a atividade da pessoa usuária com objetivo
-de alertar de algo importante no sistema.
+O [Modal](/docs/components/modal) interrompe a atividade para alertar sobre algo importante. Use-o para criar **fricção** em momentos críticos, como confirmar a exclusão de dados. O Modal/Feedback tem quatro tipos: **Informative**, **Alert**, **Error** e **Success**.
 
-Este comportamento deve ser utilizado em momentos críticos para gerar **fricção** no fluxo da tarefa, como por exemplo em
-ocasiões para confirmar a deleção de dados, pois o ideal é que o fluxo da pessoa usuária não seja interrompido.
+<img src={modalFeedbackImg} alt="Modal/Feedback lado a lado nos tipos Informative, Alert, Error e Success." style={{ maxWidth: '100%' }} />
 
-#### Tipo 1.1 - Onboarding
+#### Onboarding
 
-Esse tipo de notificação tem como objetivo instruir as pessoas usuárias no primeiro acesso ao sistema ou uma nova etapa. Por meio
-de passo a passos, o componente pode apresentar qual é o objetivo de determinado contexto, o que é esperado, ou o que a pessoa pode
-fazer de maneira geral. 
+Orienta as pessoas no primeiro acesso ou em uma etapa nova, passo a passo: o objetivo daquele contexto, o que é esperado e o que dá para fazer. Tem indicador de etapas e as ações **Pular**, **Anterior** e **Próximo**.
 
-Esse componente pode ser mais ou menos interativo, podendo apresentar ações como selecionar, simular ações que podem acontecer no
-sistema ou apenas com opções de avançar e/ou pular o _onboarding_.
+<img src={onboardingImg} alt="Onboarding com o título Controle de registros, área de imagem, texto explicativo, indicador 1 de 3 e botões Pular, Anterior e Próximo." style={{ maxWidth: '485px' }} />
 
-#### Tipo 2 - Sem interrupção
+:::note Em construção
+O Onboarding está na seção **Sneak Peek (Coming Soon)** do UI Kit e ainda não foi publicado na biblioteca.
+:::
 
-Quando falamos de notificações que não interrompem a pessoa usuária, temos o [`toaster`](../components/toaster.mdx) como principal
-componente que representa esse comportamento. Esse comportamento não é agressivo quanto o modal, então é utilizado em momentos
-menos críticos e que não necessitam de tomadas de decisões por parte da pessoa usuária.
+### Tipo 2: sem interrupção
 
-Dentro das validações que não interrompem, temos uma série de variações que são utilizadas em momentos diferentes do fluxo das tarefas:
-- Informativo
-- Aviso de erro
-- Lembrete
+#### Toaster
 
-#### Tipo 2.1 - Sem interrupção: Aviso
+O [Toaster](/docs/components/toaster) aparece sobre a página e some sozinho. É usado em momentos menos críticos, que não pedem decisão: confirmações, avisos de conclusão ou de falha de uma tarefa, e alertas de conectividade.
 
-Notificação de alerta são apresentadas quando algo tem impacto em todo o sistema, não somente uma página ou processo. Ela surge sem a
-necessidade que a pessoa usuária tenha alguma ação. 
+<img src={toasterImg} alt="Toaster lado a lado nos tipos Info, Success, Warning e Error." style={{ maxWidth: '100%' }} />
 
-Dentro desse tipo de notificação, existem variações, que representam diferentes tipos de alertas, as mais comuns são:
-- Alerta de erro
-- Alerta de conectividade
+#### Toaster Inline
 
-#### Tipo 2.2 - Sem interrupção: Alerta
+O [Toaster Inline](/docs/components/toaster-inline) fica dentro do conteúdo e continua visível até ser fechado. Serve para avisos ligados a uma seção ou formulário.
 
-Já notificações de alertas, são notificações relacionadas a ações das pessoas usuárias, que tem impacto na conclusão de uma tarefa ou
-no sistema. Alguns exemplos de avisos são:
-- Avisos de conclusão/falha de uma tarefa
-- Aviso de erro na inclusão de alguma informação
+<img src={toasterInlineImg} alt="Toaster Inline lado a lado nos tipos Info, Success, Warning e Error." style={{ maxWidth: '100%' }} />
 
-#### Tipo 2.3 - Sem interrupção: Notificação secundária
+#### Notificação secundária e dicas
 
-Normalmente centralizadas em uma barra de navegação, as notificações secundárias são informações que não apresentam tanto impacto para
-a execução da tarefa, são apenas complementares à jornada da pessoa usuária.
-
-#### Tipo 2.4 - Sem interrupção: Popover
-
-_Popovers_ são componentes informativos, que tem como objetivo instruir as pessoas usuárias, apresentando dicas, exemplos e explicações
-sobre os elementos na interface. Este componente pode aparecer acima de todos os outros conteúdos da página, mas apenas um `popover` por vez.
+Notificações secundárias costumam ficar centralizadas na barra de navegação. São informações complementares, que não afetam a tarefa. Já dicas sobre elementos da interface usam o [Tooltip](/docs/components/tooltip) ou o [Pop-up](/docs/components/pop-up), um de cada vez.
 
 ## Boas práticas
 
-Foram estruturados os padrões de usabilidade para auxiliar na utilização do componente e garantir uma boa experiência aos usuários.
-Por isso, é muito importante que ao utilizar este componente, as pessoas que o projetarem devem levar em consideração os seguintes critérios:
+<BestPracticesComponent
+  doImg={notifDo1}
+  doAlt="Toaster de sucesso com a mensagem Alterações salvas com sucesso."
+  doDescription="Para confirmar uma ação simples, use o Toaster: ele informa sem interromper."
+  dontImg={notifDont1}
+  dontAlt="Modal de feedback de sucesso usado para a mesma mensagem simples."
+  dontDescription="Não abra um Modal para uma confirmação simples. Ele interrompe a tarefa sem necessidade."
+/>
 
 ### Fazer
 
-- Sempre forneça mensagens de forma clara e que instrua a pessoa usuária a recuperar-se do erro;
-- Sempre dê título para à notificação, isto facilita o entendimento;
-- Permita que a pessoa usuária feche a notificação, isso a torna menos invasiva;
-- Utilize modais com moderação, somente em momentos críticos e extrema importância.
+- Escreva mensagens claras, que ajudem a pessoa a se recuperar do erro.
+- Dê um título à notificação; isso facilita o entendimento.
+- Permita fechar a notificação, o que a torna menos invasiva.
+- Use modais com moderação, apenas em momentos críticos.
 
-### Não Fazer
+### Não fazer
 
-- Não fornerça mensagens genéricas para a pessoa usuária, como por exemplo: "**Error 404**";
-- Não utilize notificações que interrompam a tarefas de alto risco, como por exemplo em fluxos de checkout;
-- Não utilize fontes menores do que 12 e garanta um bom contraste entre o elemento e a notificação;
-- Evite o excesso de informações e termos complexos/técnicos fora do entendimento da pessoa usuária.
+- Não use mensagens genéricas, como "**Error 404**".
+- Não interrompa tarefas de alto risco, como o checkout, com notificações.
+- Não use fontes menores que 12 px e garanta bom contraste.
+- Evite excesso de informação e termos técnicos.
+
+</TabItem>
+
+<TabItem value="composition">
+
+## Anatomia comum
+
+As notificações compartilham esta estrutura:
+
+<img
+  src={notificationAnatomy}
+  alt="Anatomia da notificação: retângulo levemente arredondado com ícone à esquerda, mensagem, link de ação e botão de fechar."
+/>
+
+1. **Container**, com a cor do tipo.
+2. **Ícone de status.**
+3. **Título e mensagem.**
+4. **Ação** (opcional).
+5. **Fechar.**
+
+A anatomia varia conforme o componente. O Modal/Feedback acrescenta o [Overlay](/docs/components/overlay) e botões de decisão; o Toaster Inline acrescenta a faixa de status à esquerda.
+
+### Tipos de status
+
+Todos os componentes usam os mesmos quatro status, com as mesmas cores e ícones: **Info**, **Success**, **Warning** e **Error**.
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Use `role="status"` para mensagens informativas e `role="alert"` para erros urgentes.
+- Toasters que somem sozinhos precisam de tempo suficiente para leitura e devem pausar no hover e no foco.
+- O status não pode depender só da cor: ícone e texto também precisam indicá-lo.
+- Modais devem prender o foco enquanto abertos e devolvê-lo ao elemento de origem ao fechar.
+- Siga o [padrão Alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) e o [padrão Dialog Modal do WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+
+</TabItem>
+
+</Tabs>

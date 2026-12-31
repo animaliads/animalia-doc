@@ -1,0 +1,87 @@
+---
+id: app-shell
+title: Estrutura da aplicação
+sidebar_label: Estrutura da aplicação
+wrapperClassName: doc-page-left
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import appShellAnatomy from './img/app-shell/app-shell-anatomy.png';
+import navbarImg from './img/app-shell/navbar.png';
+
+# <h1 style={{ fontSize: "3rem" }}>Estrutura da aplicação</h1>
+
+<div style={{ maxWidth: '60%' }}>
+
+A estrutura da aplicação (app shell) é a moldura fixa em volta do conteúdo de cada tela. Ela define como o [Menu](/docs/components/menu), a [Toolbar](/docs/components/toolbar), a [Navbar](/docs/components/navbar) e o [Cabeçalho de página](/docs/patterns/page-header) se combinam, para que a navegação seja a mesma em todo o produto.
+
+</div>
+
+<Tabs className="button-tabs-sticky" defaultValue="design" lazy values={[
+  {label: 'Uso', value: 'design'},
+  {label: 'Composição', value: 'composition'},
+  {label: 'Acessibilidade', value: 'accessibility'},
+]}>
+
+<TabItem value="design">
+
+### Quando usar
+
+- Em todas as telas de produtos com várias áreas de navegação.
+
+### Como escolher a navegação principal
+
+| Situação | Componente |
+| --- | --- |
+| Muitas áreas, com hierarquia, em produtos de uso diário | [Menu](/docs/components/menu) lateral, expandido ou recolhido |
+| Poucas áreas no mesmo nível | [Navbar](/docs/components/navbar) horizontal |
+
+A [Toolbar](/docs/components/toolbar) fica sempre no topo, com a marca, a busca e as ações globais (notificações, ajuda e perfil).
+
+## Boas práticas
+
+- Use a mesma estrutura em todas as telas do produto.
+- Mantenha o item atual do menu destacado.
+- Deixe o menu recolhido quando a pessoa precisar de mais espaço, e lembre a escolha dela.
+- Não coloque ações de uma página específica na Toolbar.
+
+</TabItem>
+
+<TabItem value="composition">
+
+## Anatomia
+
+<img src={appShellAnatomy} alt="Anatomia da estrutura da aplicação com quatro marcadores: menu lateral, toolbar, cabeçalho de página e área de conteúdo." style={{ maxWidth: '100%' }} />
+
+1. **[Menu](/docs/components/menu):** navegação principal à esquerda, expandida ou recolhida.
+2. **[Toolbar](/docs/components/toolbar):** barra superior com marca, busca e ações globais.
+3. **[Cabeçalho de página](/docs/patterns/page-header):** título, breadcrumb e ações da página.
+4. **Área de conteúdo:** o conteúdo da tela, que segue o [Grid](/docs/foundation/grid).
+
+## Navbar
+
+Quando a navegação horizontal é a melhor escolha, a [Navbar](/docs/components/navbar) substitui o menu lateral. Ela tem três tamanhos: **Large**, **Medium** e **Small**.
+
+<img src={navbarImg} alt="Navbar lado a lado nos tamanhos Large, Medium e Small." style={{ maxWidth: '100%' }} />
+
+### Comportamento e responsividade
+
+- O Menu e a Toolbar ficam fixos; apenas a área de conteúdo rola.
+- Em telas médias, o Menu começa recolhido.
+- Em telas pequenas, o Menu vira um painel que abre por cima do conteúdo, a partir de um botão na Toolbar.
+
+</TabItem>
+
+<TabItem value="accessibility">
+
+## Acessibilidade
+
+- Use landmarks: `header` para a Toolbar, `nav` com nome acessível para o Menu ou a Navbar e `main` para o conteúdo.
+- Ofereça o [Skip Content](/docs/components/skip-content) como primeiro elemento focável, para pular a navegação.
+- O item atual da navegação recebe `aria-current="page"`.
+- O botão que recolhe e expande o menu usa `aria-expanded`.
+
+</TabItem>
+
+</Tabs>
